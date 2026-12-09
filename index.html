@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conigli del biondo</title>
+<meta name="claude:search" content="Contatore per partite di Magic: The Gathering con un mazzo conigli. Tiene il conto delle pedine Coniglio tappate e stappate con tasti rapidi, del mana fluttuante per colore e delle attivazioni di Baylen, the Haymaker e Hare Apparent. Sotto c'è la spiegazione delle interazioni tra le carte. Grafica a tema prato e fieno, pensata per il telefono.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f5d34">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tavolo da gioco tra amici, rapido e allegro, niente fronzoli durante la partita
+   IDEA: il segnalino di carta/dado che si tiene accanto al mazzo; tappato = girato di lato
+   PICTURE: i due contatori grandi con il coniglietto dritto e il coniglietto girato
+   COLOUR and TYPE: verde prato profondo, giallo fieno come accento, bianco; Baloo 2 + Nunito Sans
+   LAYOUT: contatori in cima, tasti sotto col pollice, poi Baylen, lepri, mana, spiegazione */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121a14);--ink:light-dark(#18231a,#eef3ea);--soft:light-dark(#5b6b5c,#a9b8a8);
+--field:light-dark(#2f5d34,#1f3d24);--field2:light-dark(#e9f1e4,#1b281d);--hay:#f2c230;--hay2:light-dark(#fff4cc,#3a3215);--line:light-dark(#d6e2d1,#2b3b2d);--red:#c8412e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.num{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(26px,6vw,40px);color:#fff}h2{font-size:clamp(24px,5vw,32px);margin-bottom:12px;text-wrap:balance}h3{font-size:20px;margin:18px 0 6px}
+.band{padding:clamp(18px,4vw,48px) max(4vw,14px)}
+.wrap{max-width:980px;margin:0 auto}
+header{background:var(--field);color:#fff;padding:16px max(4vw,14px) 22px}
+header p{margin:4px 0 0;color:#d9e8d4;font-size:15px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:700;border:0;border-radius:14px;min-height:48px;padding:0 14px;cursor:pointer;color:inherit;background:var(--field2);touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--hay);outline-offset:2px}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.ghost{background:rgba(255,255,255,.14);color:#fff;min-height:44px}
+.counters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:-6px}
+.ctr{border-radius:22px;padding:14px;text-align:center;border:3px solid transparent;background:var(--field2);transition:border-color .15s}
+.ctr.sel{border-color:var(--hay);background:var(--hay2)}
+.art{height:92px;display:grid;place-items:center}.art img{height:72px;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,.25);transition:transform .25s}.art img.tap{transform:rotate(90deg)}
+.ctr .num{font-size:clamp(56px,16vw,96px);font-weight:800}
+.ctr .lab{font-weight:700;font-size:16px}
+.tot{text-align:center;color:var(--soft);margin:10px 0 0;font-size:15px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 10px}
+.seg button.on{background:var(--field);color:#fff}
+.quick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.quick button{min-height:58px;font-size:20px;font-family:"Baloo 2",sans-serif;background:var(--hay);color:#2a2205}
+.quick.minus button{background:var(--field2);color:var(--ink)}
+.lbl{margin:14px 0 6px;font-weight:700;font-size:15px;color:var(--soft)}.mv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.mv button{min-height:52px;font-family:"Baloo 2",sans-serif;font-size:18px}#tapRow button{background:var(--field);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.row button{flex:1 1 140px}
+.panel{border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:16px}
+.banner{display:block;width:calc(100% + 32px);margin:0 -16px 14px;height:130px;object-fit:cover;object-position:50% 40%}
+.card{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start}
+.card img{width:120px;border-radius:8px;display:block;cursor:zoom-in;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.acts{display:grid;gap:8px}
+.acts button{display:flex;justify-content:space-between;align-items:center;text-align:left;background:var(--field);color:#fff;min-height:54px}
+.hdr button{flex:none}.step>span:first-child{white-space:nowrap}.chk{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:10px}
+.acts b{white-space:nowrap;font-family:"Baloo 2",sans-serif;font-size:20px;background:var(--hay);color:#2a2205;border-radius:10px;padding:0 10px}
+.stat{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;color:var(--soft);font-size:15px}.stat strong{color:var(--ink);font-size:18px}
+.step{display:flex;align-items:center;gap:8px}.step button{min-width:48px}.step .num{font-size:34px;min-width:2ch;text-align:center}
+.ml{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.ml:last-child{border:0}.ml small{display:block;color:var(--soft);font-size:13px}.ml .num{font-size:26px}
+.mana{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.pip{display:grid;gap:4px;justify-items:center}
+.pip button{width:100%;min-height:58px;border-radius:50%;aspect-ratio:1;padding:0;font-size:22px;font-family:"Baloo 2",sans-serif;border:2px solid rgba(0,0,0,.25)}
+.pip .m{min-height:36px;border-radius:10px;aspect-ratio:auto;font-size:18px;background:var(--field2);border:0}
+.W{background:#f8f3da;color:#222}.U{background:#3d7fc4;color:#fff}.B{background:#2b2626;color:#fff}.R{background:#d4472f;color:#fff}.G{background:#3f8f4a;color:#fff}.C{background:#b8b3ad;color:#222}
+.big{font-size:22px}
+.note{font-size:14px;color:var(--soft);margin:8px 0 0}
+.explain p,.explain li{max-width:68ch}.explain li{margin:6px 0}
+table{border-collapse:collapse;width:100%;max-width:520px;margin:8px 0}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:right}th:first-child,td:first-child{text-align:left}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;padding:16px;z-index:9}
+.dlg.open{display:grid}.dlg>div{background:var(--bg);border-radius:22px;padding:18px;max-width:420px;width:100%}
+.dlg img{width:100%;border-radius:12px}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+a{color:inherit}
+@media(max-width:600px){.quick{grid-template-columns:repeat(3,minmax(0,1fr))}.mana{grid-template-columns:repeat(3,minmax(0,1fr))}.card{grid-template-columns:1fr}.card img{width:110px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}button:active{transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div><h1>Conigli del biondo</h1><p>Pedine, mana e attivazioni di Baylen</p></div>
+  <div class="row hdr" style="margin:0"><button class="ghost" id="undo">↶ Annulla</button><button class="ghost" id="reset">Azzera</button></div>
+</div></header>
+
+<main class="band"><div class="wrap">
+
+  <div class="counters">
+    <button class="ctr sel" id="cU" aria-label="Seleziona stappate"><div class="art"><img src="coniglio.jpg" alt=""></div><div class="num" id="nU">0</div><div class="lab">Stappate</div></button>
+    <button class="ctr" id="cT" aria-label="Seleziona tappate"><div class="art"><img src="coniglio.jpg" alt="" class="tap"></div><div class="num" id="nT">0</div><div class="lab">Tappate</div></button>
+  </div>
+  <p class="tot">Totale pedine Coniglio: <strong id="nTot">0</strong></p>
+
+  <div class="seg"><button id="mAdd" class="on">＋ Aggiungi</button><button id="mSub">− Togli</button></div>
+  <div class="quick" id="quick"></div>
+  <p class="lbl">Tappa (stappate → tappate)</p>
+  <div class="mv" id="tapRow"></div>
+  <p class="lbl">Stappa (tappate → stappate)</p>
+  <div class="mv" id="untapRow"></div>
+
+  <section class="panel">
+    <div class="card">
+      <img src="baylen.jpg" alt="Baylen, the Haymaker" data-zoom>
+      <div>
+        <h3 style="margin-top:0">Baylen, the Haymaker</h3>
+        <div class="acts">
+          <button data-b="2">Mana di qualsiasi colore <b>tappa 2</b></button>
+          <button data-b="3">Pesca una carta <b>tappa 3</b></button>
+          <button data-b="4">Tre segnalini +1/+1 e travolgere <b>tappa 4</b></button>
+        </div>
+        <div class="stat"><span class="step">Carte pescate: <button id="dMinus" aria-label="Una carta pescata in meno">−</button><strong id="sDraw">0</strong><button id="dPlus" aria-label="Una carta pescata in più">+</button></span><span>Segnalini su Baylen: <strong id="sCnt">0</strong></span><span>Forza: <strong id="sPT">4/3</strong></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="card">
+      <img src="hare.jpg" alt="Hare Apparent" data-zoom>
+      <div>
+        <h3 style="margin-top:0">Hare Apparent <span style="font-weight:600;color:var(--soft);font-size:16px">(Lepre Ereditiera)</span></h3>
+        <div class="step"><span>In campo:</span><button id="hMinus" aria-label="Una lepre in meno">−</button><span class="num" id="nH">0</span><button id="hPlus" aria-label="Una lepre in più">+</button></div>
+        <div class="row"><button id="hEnter" style="background:var(--hay);color:#2a2205">Entra una Hare Apparent: <span id="hGain">+0</span> conigli</button></div>
+        <p class="note">Il tasto crea le pedine stappate (già moltiplicate) e aggiunge la lepre al conteggio. Usa + e − se una lepre entra o muore in altro modo.</p>
+        <div class="step" style="margin-top:12px"><span>In mano:</span><button id="kMinus" aria-label="Una lepre in mano in meno">−</button><span class="num" id="nK">0</span><button id="kPlus" aria-label="Una lepre in mano in più">+</button></div>
+        <p class="note" id="kPrev">Dichiara quante Hare Apparent hai in mano per vedere quanti conigli faresti giocandole tutte.</p>
+        <div class="row"><button id="kPlay">Gioca una dalla mano</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="top"><h3 style="margin:0">Moltiplicatore <span class="big" id="nMult">×1</span></h3><button id="multClr">Togli tutti</button></div>
+    <p class="note" style="margin-bottom:6px">Conta quante copie hai in gioco. Le carte che raddoppiano le pedine moltiplicano ×2 ciascuna; Roaming Throne (tipo scelto: Coniglio) aggiunge un trigger in più alla Hare Apparent.</p>
+    <div id="mults"></div>
+    <label class="chk"><input type="checkbox" id="mQuick" style="width:22px;height:22px;flex:none"> <span>Moltiplica anche i tasti rapidi quando aggiungi</span></label>
+  </section>
+
+  <section class="panel">
+    <div class="top"><h3 style="margin:0">Mana fluttuante <span class="big" id="nMana">0</span></h3><button id="manaClr">Svuota (fine fase)</button></div>
+    <p class="note" style="margin-bottom:10px">Tocca il simbolo per aggiungere, il numero sotto per togliere uno.</p>
+    <div class="mana" id="mana"></div>
+  </section>
+</div></main>
+
+<section class="band explain" style="background:var(--field2)"><div class="wrap">
+  <h2>Come girano Baylen e le lepri</h2>
+  <p><strong>Hare Apparent</strong> crea tante pedine Coniglio 1/1 bianche quante sono le <em>altre</em> Hare Apparent che controlli. Quindi la prima non fa niente, la seconda ne fa 1, la terza 2, la quarta 3 e così via. Il mazzo ne può avere quante copie vuole.</p>
+  <table><thead><tr><th>Lepri in campo</th><th>Conigli dall'ultima</th><th>Conigli in totale</th></tr></thead>
+  <tbody id="htab"></tbody></table>
+  <p><strong>Baylen</strong> si nutre di pedine stappate: 2 per un mana, 3 per una carta, 4 per tre segnalini +1/+1 e travolgere fino a fine turno. Ogni abilità si può attivare quante volte vuoi, finché hai pedine da tappare.</p>
+  <h3>Le cose da sapere</h3>
+  <ul>
+    <li><strong>I conigli appena entrati si possono tappare subito.</strong> Il costo di Baylen non è il simbolo di TAP della pedina stessa, quindi la "debolezza da evocazione" non conta. La lepre entra, i conigli arrivano, e li giri subito per Baylen.</li>
+    <li><strong>Valgono tutte le pedine</strong>, non solo i conigli: Tesori, Cibi, Indizi e altre creature pedina contano per Baylen. Le Hare Apparent invece sono carte vere, non pedine, quindi non si tappano per Baylen.</li>
+    <li><strong>Il mana di Baylen è un'abilità di mana</strong>: si usa anche nel mezzo del lancio di una magia. Una Hare Apparent costa {1}{W}, cioè 4 pedine tappate. Se hai già 4 lepri in campo, la quinta ti ridà 4 conigli stappati: pari. Dalla sesta in poi ci guadagni, e con lepri in mano il motore si autoalimenta.</li>
+    <li><strong>Il mana fluttuante sparisce</strong> alla fine di ogni fase e sottofase. Per questo c'è il tasto "Svuota" nel contatore del mana.</li>
+    <li><strong>Le pedine tappate non bloccano.</strong> Se tappi i conigli nel tuo turno per pescare o pompare Baylen, nel turno avversario non hai bloccanti. Il trucco: pesca con Baylen alla fine del turno dell'avversario, tanto i conigli si stappano subito dopo nella tua fase di stap.</li>
+    <li><strong>Il pompaggio è a velocità istantanea</strong>: aspetta di vedere i bloccanti, poi tappa 4 pedine per +3/+3 permanenti e travolgere. Si può ripetere più volte nello stesso combattimento.</li>
+    <li><strong>Moltiplicatori.</strong> Roaming Throne con tipo Coniglio fa innescare la Hare Apparent una volta in più per ogni copia, e ogni innesco conta le lepri di nuovo. Anointed Procession, Mondrak, Parallel Lives, Doubling Season, Primal Vigor ed Elspeth raddoppiano ogni creazione di pedine, e più raddoppiatori si moltiplicano tra loro: due raddoppiatori fanno ×4, tre fanno ×8. Esempio: 3 lepri in campo, entra la quarta con un Roaming Throne e un Anointed Procession: 3 × 2 inneschi × 2 = 12 conigli.</li>
+    <li>Se una carta crea pedine <strong>tappate e attaccanti</strong>, aggiungile dal lato "Tappate": attaccano ma non servono a Baylen fino al tuo prossimo turno.</li>
+  </ul>
+  <p class="note">Testo delle carte verificato sulle foto e su <a href="https://scryfall.com/card/blb/205/baylen-the-haymaker">Scryfall: Baylen</a> e <a href="https://scryfall.com/card/fdn/15/hare-apparent">Scryfall: Hare Apparent</a>. Il conteggio resta salvato su questo telefono.</p>
+</div></section>
+
+<div class="dlg" id="dlgMana" role="dialog" aria-modal="true" aria-labelledby="dmT"><div>
+  <h3 id="dmT" style="margin-top:0">Di che colore è il mana?</h3>
+  <div class="mana" id="pick"></div>
+  <div class="row"><button id="pickNo">Annulla</button></div>
+</div></div>
+<div class="dlg" id="dlgImg"><div><img id="bigImg" alt=""><div class="row"><button id="imgClose">Chiudi</button></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const COLS=[['W','Bianco'],['U','Blu'],['B','Nero'],['R','Rosso'],['G','Verde'],['C','Incolore']];
+const STEPS=[1,2,5,10,15,30];
+const KEY='conigli-biondo-v1';
+const MULTS=[['RT','Roaming Throne','+1 trigger della lepre a copia'],['AP','Anointed Procession','pedine ×2'],['MG','Mondrak, Glory Dominus','pedine ×2'],['PL','Parallel Lives','pedine ×2'],['DS','Doubling Season','pedine ×2'],['PV','Primal Vigor','pedine ×2 (anche agli avversari)'],['ES','Elspeth, Storm Slayer','pedine ×2'],['GEN','Moltiplicatore generico','×N su tutto, regolalo a mano']];
+const blankM=()=>({RT:0,AP:0,MG:0,PL:0,DS:0,PV:0,ES:0,GEN:1});
+const blank=()=>({u:0,t:0,hare:0,hand:0,draw:0,cnt:0,mq:false,m:blankM(),mana:{W:0,U:0,B:0,R:0,G:0,C:0}});
+let S=blank(),target='u',sign=1,hist=[];
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s.u==='number')S=Object.assign(blank(),s,{mana:Object.assign(blank().mana,s.mana||{}),m:Object.assign(blankM(),s.m||{})})}catch(e){}
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const push=()=>{hist.push(JSON.stringify(S));if(hist.length>200)hist.shift()};
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1600)};
+
+$('quick').innerHTML=STEPS.map(n=>`<button data-q="${n}"></button>`).join('');
+$('mana').innerHTML=COLS.map(([c,n])=>`<div class="pip"><button class="${c}" data-add="${c}" aria-label="Aggiungi ${n}">${c}</button><button class="m" data-sub="${c}" aria-label="Togli ${n}">0</button></div>`).join('');
+$('pick').innerHTML=COLS.map(([c,n])=>`<div class="pip"><button class="${c}" data-pick="${c}" aria-label="${n}">${c}</button></div>`).join('');
+$('mults').innerHTML=MULTS.map(([k,n,d])=>`<div class="ml"><div><strong>${n}</strong><small>${d}</small></div><div class="step"><button data-mm="${k}" aria-label="Meno ${n}">−</button><span class="num" id="m_${k}">0</span><button data-mp="${k}" aria-label="Più ${n}">+</button></div></div>`).join('');
+const tokF=()=>{const m=S.m;return 2**(m.AP+m.MG+m.PL+m.DS+m.PV+m.ES)*m.GEN};
+const hareF=()=>(1+S.m.RT)*tokF();
+const handGain=()=>{let g=0;for(let i=0;i<S.hand;i++)g+=(S.hare+i)*hareF();return g};
+let rows='',tot=0;for(let k=1;k<=8;k++){tot+=k-1;rows+=`<tr><td>${k}</td><td>${k-1}</td><td>${tot}</td></tr>`}$('htab').innerHTML=rows;
+
+function render(){
+  $('nU').textContent=S.u;$('nT').textContent=S.t;$('nTot').textContent=S.u+S.t;
+  $('cU').classList.toggle('sel',target==='u');$('cT').classList.toggle('sel',target==='t');
+  $('mAdd').classList.toggle('on',sign>0);$('mSub').classList.toggle('on',sign<0);
+  $('quick').classList.toggle('minus',sign<0);
+  for(const b of $('quick').children)b.textContent=(sign>0?'+':'−')+b.dataset.q;
+  for(const b of document.querySelectorAll('[data-b]'))b.disabled=S.u<+b.dataset.b;
+  for(const b of document.querySelectorAll('[data-tap]'))b.disabled=!S.u;for(const b of document.querySelectorAll('[data-untap]'))b.disabled=!S.t;
+  $('sDraw').textContent=S.draw;$('sCnt').textContent=S.cnt;$('sPT').textContent=(4+S.cnt)+'/'+(3+S.cnt);
+  $('nH').textContent=S.hare;$('hGain').textContent='+'+S.hare*hareF();
+  $('nK').textContent=S.hand;$('kPlay').disabled=!S.hand;
+  $('kPrev').textContent=S.hand?`Giocandole tutte e ${S.hand}: +${handGain()} conigli, e finiresti con ${S.hare+S.hand} lepri in campo.`:'Dichiara quante Hare Apparent hai in mano per vedere quanti conigli faresti giocandole tutte.';
+  for(const[k]of MULTS)$('m_'+k).textContent=k==='GEN'?'×'+S.m.GEN:S.m[k];
+  $('nMult').textContent='×'+hareF();$('mQuick').checked=S.mq;
+  let m=0;for(const[c]of COLS){m+=S.mana[c];document.querySelector(`[data-sub="${c}"]`).textContent=S.mana[c]}
+  $('nMana').textContent=m;$('undo').disabled=!hist.length;
+  save();
+}
+function change(fn,msg){push();fn();render();if(msg)toast(msg)}
+
+$('cU').onclick=()=>{target='u';render()};$('cT').onclick=()=>{target='t';render()};
+$('mAdd').onclick=()=>{sign=1;render()};$('mSub').onclick=()=>{sign=-1;render()};
+$('quick').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const n=+b.dataset.q;
+  const k=sign>0&&S.mq?n*tokF():n;change(()=>{S[target]=Math.max(0,S[target]+sign*k)},k!==n?`+${k} pedine (×${tokF()})`:'')};
+const MV=[1,2,5,10,'all'];
+$('tapRow').innerHTML=MV.map(n=>`<button data-tap="${n}">${n==='all'?'Tutte':n}</button>`).join('');
+$('untapRow').innerHTML=MV.map(n=>`<button data-untap="${n}">${n==='all'?'Tutte':n}</button>`).join('');
+const move=(from,to,v)=>{const n=Math.min(S[from],v==='all'?S[from]:+v);if(!n)return;change(()=>{S[from]-=n;S[to]+=n},(to==='t'?'Tappate ':'Stappate ')+n)};
+$('tapRow').onclick=e=>{const b=e.target.closest('[data-tap]');if(b)move('u','t',b.dataset.tap)};
+$('untapRow').onclick=e=>{const b=e.target.closest('[data-untap]');if(b)move('t','u',b.dataset.untap)};
+
+const tapN=n=>{S.u-=n;S.t+=n};
+document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const n=+b.dataset.b;if(S.u<n)return;
+  if(n===2){$('dlgMana').classList.add('open');document.querySelector('[data-pick]').focus()}
+  if(n===3)change(()=>{tapN(3);S.draw++},'Tappate 3: pesca una carta');
+  if(n===4)change(()=>{tapN(4);S.cnt+=3},'Tappate 4: Baylen +3/+3 e travolgere');
+});
+$('pick').onclick=e=>{const b=e.target.closest('[data-pick]');if(!b)return;$('dlgMana').classList.remove('open');
+  change(()=>{tapN(2);S.mana[b.dataset.pick]++},'Tappate 2: +1 mana '+b.dataset.pick)};
+$('pickNo').onclick=()=>$('dlgMana').classList.remove('open');
+
+$('dPlus').onclick=()=>change(()=>{S.draw++});$('dMinus').onclick=()=>{if(S.draw>0)change(()=>{S.draw--})};
+$('hPlus').onclick=()=>change(()=>{S.hare++});
+$('hMinus').onclick=()=>{if(S.hare>0)change(()=>{S.hare--})};
+const enter=()=>{const g=S.hare*hareF();S.u+=g;S.hare++;return g};
+$('hEnter').onclick=()=>{let g;change(()=>{g=enter()});toast(g?`+${g} conigli stappati`:'Prima lepre: nessun coniglio')};
+$('kPlus').onclick=()=>change(()=>{S.hand++});
+$('kMinus').onclick=()=>{if(S.hand>0)change(()=>{S.hand--})};
+$('kPlay').onclick=()=>{if(!S.hand)return;let g;change(()=>{S.hand--;g=enter()});toast(g?`+${g} conigli stappati`:'Prima lepre: nessun coniglio')};
+$('mults').onclick=e=>{const p=e.target.closest('[data-mp]'),m=e.target.closest('[data-mm]');
+  if(p)change(()=>{S.m[p.dataset.mp]++});
+  if(m){const k=m.dataset.mm,min=k==='GEN'?1:0;if(S.m[k]>min)change(()=>{S.m[k]--})}};
+$('multClr').onclick=()=>change(()=>{S.m=blankM()},'Moltiplicatori tolti');
+$('mQuick').onchange=e=>change(()=>{S.mq=e.target.checked});
+
+$('mana').onclick=e=>{const a=e.target.closest('[data-add]'),s=e.target.closest('[data-sub]');
+  if(a)change(()=>{S.mana[a.dataset.add]++});
+  if(s&&S.mana[s.dataset.sub]>0)change(()=>{S.mana[s.dataset.sub]--})};
+$('manaClr').onclick=()=>change(()=>{for(const[c]of COLS)S.mana[c]=0},'Mana svuotato');
+
+$('undo').onclick=()=>{if(!hist.length)return;S=JSON.parse(hist.pop());render();toast('Annullato')};
+let armed=0;$('reset').onclick=()=>{if(Date.now()-armed>2500){armed=Date.now();toast('Tocca di nuovo Azzera per confermare');return}
+  armed=0;change(()=>{S=blank()},'Partita azzerata')};
+
+document.querySelectorAll('[data-zoom]').forEach(i=>i.onclick=()=>{$('bigImg').src=i.src;$('bigImg').alt=i.alt;$('dlgImg').classList.add('open')});
+$('imgClose').onclick=()=>$('dlgImg').classList.remove('open');
+for(const d of document.querySelectorAll('.dlg'))d.addEventListener('click',e=>{if(e.target===d)d.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.dlg.open').forEach(d=>d.classList.remove('open'))});
+render();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
