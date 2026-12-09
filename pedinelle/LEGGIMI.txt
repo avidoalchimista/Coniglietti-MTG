@@ -1,0 +1,18 @@
+PEDINELLE TESORINI - contatore di pedine per Magic: The Gathering
+
+SUL TELEFONO (consigliato)
+1. Apri https://avidoalchimista.github.io/Coniglietti-MTG/pedinelle/
+2. Android/Chrome: menu ⋮ -> "Installa app" (o "Aggiungi a schermata Home").
+   iPhone/Safari: tasto Condividi -> "Aggiungi alla schermata Home".
+3. Compare l'icona col drago. In modalità admin (in fondo) puoi premere
+   "Salva il catalogo per usarlo offline" per avere tutte le pedine anche senza internet.
+
+SUL PC SENZA INTERNET
+Estrai questa cartella e apri index.html con doppio clic.
+
+MODALITÀ ADMIN
+In fondo alla pagina: aggiungi qualsiasi pedina dal catalogo (836 pedine ufficiali),
+rinominale, toglile, carica una tua foto, metti un PIN.
+
+Immagini delle pedine da Scryfall. Magic: The Gathering è un marchio di Wizards of the Coast;
+questo è un progetto amatoriale non ufficiale.

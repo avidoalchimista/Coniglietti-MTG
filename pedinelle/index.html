@@ -373,8 +373,8 @@ function gal(){const c=cur(),on=IM.img[c.id]||c.d;
 let CAT=null,catLoading=false,catN=48,catMode='';
 const IT={drago:'dragon',draghi:'dragon',tesoro:'treasure',tesori:'treasure',fatina:'faerie',fata:'faerie',fatine:'faerie',soldato:'soldier',spirito:'spirit',cibo:'food',indizio:'clue',sangue:'blood',angelo:'angel',demone:'demon',diavolo:'devil',elfo:'elf',gatto:'cat',coniglio:'rabbit',lupo:'wolf',orso:'bear',serpente:'snake',insetto:'insect',uccello:'bird',pesce:'fish',bestia:'beast',elementale:'elemental',guerriero:'warrior',cavaliere:'knight',vampiro:'vampire',pianta:'plant',saprolingio:'saproling',costrutto:'construct',scheletro:'skeleton',squalo:'shark',dinosauro:'dinosaur',mappa:'map',ratto:'rat',topo:'mouse',scimmia:'ape',ragno:'spider',lucertola:'lizard',umano:'human',chierico:'cleric',mago:'wizard',ladro:'rogue',pirata:'pirate',gigante:'giant',orco:'ogre',ninfa:'nymph',cervo:'elk',cane:'dog',volpe:'fox',lontra:'otter',rana:'frog',tartaruga:'turtle',ape:'bee',polpo:'octopus',kraken:'kraken',idra:'hydra',sfinge:'sphinx',grifone:'griffin',pegaso:'pegasus',unicorno:'unicorn',fenice:'phoenix',artefatto:'artifact',creatura:'creature',incantesimo:'enchantment',terra:'land',volare:'flying'};
 const catLoad=()=>{if(CAT||catLoading)return;catLoading=true;$('catNote').textContent='Carico il catalogo…';
-  fetch('tokens/catalog.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{CAT=d.map(x=>({...x,k:(x.n+' '+x.t+' '+(x.p!==''?x.p+'/'+x.h:'')+' '+x.o).toLowerCase()}));catLoading=false;catRender()})
-  .catch(()=>{catLoading=false;$('catNote').textContent='Il catalogo si apre dall\'app installata (avidoalchimista.github.io/Coniglietti-MTG/pedinelle). Qui puoi usare le immagini sotto o una tua foto.'})};
+  new Promise((ok,ko)=>{if(window.PEDCAT)return ok(window.PEDCAT);const s=document.createElement('script');s.src='tokens/catalog.js';s.onload=()=>window.PEDCAT?ok(window.PEDCAT):ko();s.onerror=ko;document.head.appendChild(s)}).then(d=>{CAT=d.map(x=>({...x,k:(x.n+' '+x.t+' '+(x.p!==''?x.p+'/'+x.h:'')+' '+x.o).toLowerCase()}));catLoading=false;catRender()})
+  .catch(()=>{catLoading=false;$('catNote').textContent='Catalogo non trovato: apri l\'app dal link avidoalchimista.github.io/Coniglietti-MTG/pedinelle o dalla cartella completa. Intanto puoi usare le immagini sotto o una tua foto.'})};
 function catRender(){if(!CAT)return;const terms=$('catQ').value.toLowerCase().split(/\s+/).filter(Boolean);
   const hit=CAT.filter(x=>terms.every(t=>x.k.includes(t)||(IT[t]&&x.k.includes(IT[t]))));
   $('catNote').textContent=`${hit.length} pedine trovate su ${CAT.length}`+(catMode==='new'?' · tocca quella da aggiungere':'');
@@ -434,6 +434,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelect
 render();
 }
 </script>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>if(location.protocol.startsWith('http')&&'serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
 </html>

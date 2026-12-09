@@ -26,3 +26,5 @@ Seconda app, nella cartella `pedinelle/`: contatori per pedine Drago 5/5 e 6/6, 
 
 - **Link:** https://avidoalchimista.github.io/Coniglietti-MTG/pedinelle/
 - **Come app sul telefono:** apri il link e scegli "Installa app" o "Aggiungi a schermata Home". Icona col drago, funziona anche offline.
+- **Catalogo:** 836 pedine ufficiali da Scryfall in `pedinelle/tokens/`, con ricerca anche in italiano ("drago 5/5", "tesoro", "myr").
+- **Senza internet sul PC:** scarica il repository (Code → Download ZIP), estrailo e apri `pedinelle/index.html`.
