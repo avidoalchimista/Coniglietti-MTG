@@ -80,7 +80,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
 .gal button{padding:4px;border:3px solid transparent;border-radius:10px;background:var(--field2);min-height:0}
 .gal button.on{border-color:var(--hay)}.gal img{width:100%;display:block;border-radius:5px}
-.gal small{display:block;font-size:13px;font-weight:600;line-height:1.2;padding:3px 0}
+#catQ{margin-bottom:4px}.gal small{display:block;font-size:13px;font-weight:600;line-height:1.2;padding:3px 0}
 input[type=text]{font:inherit;font-size:16px;width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);padding:0 12px;background:var(--bg);color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.show{opacity:1}
@@ -158,8 +158,8 @@ a{color:inherit}
     <div class="top"><h3 style="margin:0" id="admT">Modalità admin</h3><button id="admBtn">🔒 Entra</button></div>
     <p class="note" id="admNote">Entra in modalità admin per aggiungere qualsiasi pedina (Myr, Zombie, Cibi, Indizi...), toglierle dalla schermata iniziale o rinominarle.</p>
     <div id="admTools" hidden>
-      <div class="row"><button id="admAdd" class="gold">+ Nuova pedina</button><button id="admBase">Rimetti le pedine di base</button><button id="admPin">Imposta PIN</button></div>
-      <p class="note">Tocca una pedina in alto, poi usa Rinomina o Elimina accanto al nome. Per la foto usa Cambia immagine → Carica una foto.</p>
+      <div class="row"><button id="admCat" class="gold">🔎 Nuova pedina dal catalogo</button><button id="admAdd">+ Nuova pedina col nome</button><button id="admBase">Rimetti le pedine di base</button><button id="admPin">Imposta PIN</button><button id="admOff">Salva il catalogo per usarlo offline</button></div>
+      <p class="note">Tocca una pedina in alto, poi usa Rinomina o Elimina accanto al nome. "Nuova pedina dal catalogo" cerca fra tutte le pedine di Magic e la aggiunge con nome e immagine. "Salva il catalogo" scarica tutte le immagini sul telefono per usarle senza internet.</p>
     </div>
   </section>
 </div></main>
@@ -186,7 +186,13 @@ a{color:inherit}
   <h3 id="diT" style="margin-top:0">Immagine della pedina</h3>
   <div class="row" style="margin:0 0 12px"><button id="upBtn" class="gold">📷 Carica una foto</button><button id="imgClose">Fatto</button></div>
   <input type="file" id="upFile" accept="image/*" hidden>
-  <div class="gal" id="gal"></div>
+  <p class="lbl" style="margin-top:0">Catalogo di tutte le pedine di Magic</p>
+  <input type="text" id="catQ" placeholder="Cerca: drago, tesoro, myr, zombie 2/2…" autocomplete="off">
+  <p class="note" id="catNote"></p>
+  <div class="gal" id="cat"></div>
+  <div class="row"><button id="catMore" hidden>Mostra altre</button></div>
+  <div id="galBox"><p class="lbl">Immagini salvate e disegni</p>
+  <div class="gal" id="gal"></div></div>
 </div></div>
 <div class="dlg" id="dlgName" role="dialog" aria-modal="true" aria-labelledby="dnT"><div>
   <h3 id="dnT" style="margin-top:0">Nome del contatore</h3>
@@ -290,7 +296,9 @@ const tok=id=>S.list.find(x=>x.id===id);
 const AKEY='pedine-avido-admin-v1';let ADM={on:false,pin:''};try{const a=JSON.parse(localStorage.getItem(AKEY));if(a)ADM=Object.assign(ADM,a)}catch(e){}
 const saveADM=()=>{try{localStorage.setItem(AKEY,JSON.stringify(ADM))}catch(e){}};
 const cur=()=>tok(S.sel)||S.list[0]||(S.list.push({id:'c0',n:'Pedina',d:'artifact_1',u:0,t:0}),S.list[0]);
-const imgOf=x=>{const v=IM.img[x.id];if(v&&v.startsWith('up:')){const u=IM.up.find(p=>p.id===v.slice(3));if(u)return u.src}return VSRC[v]||VSRC[x.d]||VSRC.th};
+const CIMG=f=>'tokens/img/'+f+'.jpg';
+const res=v=>{if(!v)return '';if(v.startsWith('up:')){const u=IM.up.find(p=>p.id===v.slice(3));return u?u.src:''}if(v.startsWith('cat:'))return CIMG(v.slice(4));return VSRC[v]||''};
+const imgOf=x=>res(IM.img[x.id])||res(x.d)||VSRC.th;
 const tokF=()=>{const m=S.m;return 2**(m.AP+m.PL+m.DS+m.MG+m.PV)*m.GEN};
 
 $('quick').innerHTML=STEPS.map(n=>`<button data-q="${n}"></button>`).join('');
@@ -362,7 +370,29 @@ $('manaClr').onclick=()=>change(()=>{for(const[c]of COLS)S.mana[c]=0},'Mana svuo
 function gal(){const c=cur(),on=IM.img[c.id]||c.d;
   $('gal').innerHTML=IM.up.map(u=>`<button data-v="up:${esc(u.id)}" class="${on==='up:'+u.id?'on':''}"><img src="${u.src}" alt=""><small>Tua foto · <span data-rm="${esc(u.id)}" style="text-decoration:underline">togli</span></small></button>`).join('')+
   VARS.map(v=>`<button data-v="${v.id}" class="${on===v.id?'on':''}"><img src="${v.src}" alt=""><small>${v.n}</small></button>`).join('')}
-$('pickImg').onclick=()=>{gal();$('dlgImg').classList.add('open')};
+let CAT=null,catLoading=false,catN=48,catMode='';
+const IT={drago:'dragon',draghi:'dragon',tesoro:'treasure',tesori:'treasure',fatina:'faerie',fata:'faerie',fatine:'faerie',soldato:'soldier',spirito:'spirit',cibo:'food',indizio:'clue',sangue:'blood',angelo:'angel',demone:'demon',diavolo:'devil',elfo:'elf',gatto:'cat',coniglio:'rabbit',lupo:'wolf',orso:'bear',serpente:'snake',insetto:'insect',uccello:'bird',pesce:'fish',bestia:'beast',elementale:'elemental',guerriero:'warrior',cavaliere:'knight',vampiro:'vampire',pianta:'plant',saprolingio:'saproling',costrutto:'construct',scheletro:'skeleton',squalo:'shark',dinosauro:'dinosaur',mappa:'map',ratto:'rat',topo:'mouse',scimmia:'ape',ragno:'spider',lucertola:'lizard',umano:'human',chierico:'cleric',mago:'wizard',ladro:'rogue',pirata:'pirate',gigante:'giant',orco:'ogre',ninfa:'nymph',cervo:'elk',cane:'dog',volpe:'fox',lontra:'otter',rana:'frog',tartaruga:'turtle',ape:'bee',polpo:'octopus',kraken:'kraken',idra:'hydra',sfinge:'sphinx',grifone:'griffin',pegaso:'pegasus',unicorno:'unicorn',fenice:'phoenix',artefatto:'artifact',creatura:'creature',incantesimo:'enchantment',terra:'land',volare:'flying'};
+const catLoad=()=>{if(CAT||catLoading)return;catLoading=true;$('catNote').textContent='Carico il catalogo…';
+  fetch('tokens/catalog.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{CAT=d.map(x=>({...x,k:(x.n+' '+x.t+' '+(x.p!==''?x.p+'/'+x.h:'')+' '+x.o).toLowerCase()}));catLoading=false;catRender()})
+  .catch(()=>{catLoading=false;$('catNote').textContent='Il catalogo si apre dall\'app installata (avidoalchimista.github.io/Coniglietti-MTG/pedinelle). Qui puoi usare le immagini sotto o una tua foto.'})};
+function catRender(){if(!CAT)return;const terms=$('catQ').value.toLowerCase().split(/\s+/).filter(Boolean);
+  const hit=CAT.filter(x=>terms.every(t=>x.k.includes(t)||(IT[t]&&x.k.includes(IT[t]))));
+  $('catNote').textContent=`${hit.length} pedine trovate su ${CAT.length}`+(catMode==='new'?' · tocca quella da aggiungere':'');
+  const on=catMode?'':IM.img[cur().id];
+  $('cat').innerHTML=hit.slice(0,catN).map(x=>`<button data-cat="${esc(x.f)}" class="${on==='cat:'+x.f?'on':''}"><img src="${CIMG(esc(x.f))}" alt="" loading="lazy"><small>${esc(x.n)}${x.p!==''?' '+esc(x.p)+'/'+esc(x.h):''}</small></button>`).join('');
+  $('catMore').hidden=hit.length<=catN}
+$('catQ').oninput=()=>{catN=48;catRender()};$('catMore').onclick=()=>{catN+=48;catRender()};
+$('cat').onclick=e=>{const b=e.target.closest('[data-cat]');if(!b)return;const f=b.dataset.cat,x=CAT.find(y=>y.f===f);
+  if(catMode==='new'){const n=(x.n+(x.p!==''?' '+x.p+'/'+x.h:'')).slice(0,30);catMode='';$('dlgImg').classList.remove('open');
+    change(()=>{const id='c'+Date.now().toString(36);S.list.push({id,n,d:'cat:'+f,u:0,t:0});S.sel=id},'Aggiunta: '+n);return}
+  IM.img[cur().id]='cat:'+f;saveIM();catRender();gal();render()};
+const openGal=mode=>{catMode=mode;$('diT').textContent=mode==='new'?'Scegli la pedina da aggiungere':'Immagine della pedina';$('galBox').hidden=mode==='new';$('upBtn').hidden=mode==='new';
+  gal();$('dlgImg').classList.add('open');catLoad();catRender()};
+$('pickImg').onclick=()=>openGal('');
+$('admCat').onclick=()=>openGal('new');
+$('admOff').onclick=async()=>{if(!CAT){catLoad();toast('Carico il catalogo, riprova tra un attimo');return}let i=0,ko=0;const b=$('admOff');b.disabled=true;
+  for(const x of CAT){try{await fetch(CIMG(x.f))}catch(e){ko++}if(++i%25===0)b.textContent=`Salvo… ${i}/${CAT.length}`}
+  b.disabled=false;b.textContent='Salva il catalogo per usarlo offline';toast(ko?`Salvate ${i-ko}, ${ko} non riuscite`:'Catalogo salvato: funziona anche senza internet')};
 $('imgClose').onclick=()=>$('dlgImg').classList.remove('open');
 $('gal').onclick=e=>{const r=e.target.closest('[data-rm]');if(r){IM.up=IM.up.filter(u=>u.id!==r.dataset.rm);for(const k in IM.img)if(IM.img[k]==='up:'+r.dataset.rm)delete IM.img[k];saveIM();gal();render();return}
   const b=e.target.closest('[data-v]');if(!b)return;IM.img[cur().id]=b.dataset.v;saveIM();gal();render()};
@@ -378,7 +408,7 @@ let adding=false;
 function openName(add){adding=add;$('dnT').textContent=add?'Nuovo contatore':'Rinomina contatore';$('nameIn').value=add?'':cur().n;$('dlgName').classList.add('open');$('nameIn').focus()}
 $('ren').onclick=()=>openName(false);$('nameNo').onclick=()=>$('dlgName').classList.remove('open');
 $('nameForm').onsubmit=e=>{e.preventDefault();const n=$('nameIn').value.trim();if(!n)return;$('dlgName').classList.remove('open');
-  if(adding)change(()=>{const id='c'+Date.now().toString(36);S.list.push({id,n,d:'artifact_1',u:0,t:0});S.sel=id},'Pedina creata: scegli la sua immagine');if(adding){gal();$('dlgImg').classList.add('open')}else change(()=>{cur().n=n})};
+  if(adding)change(()=>{const id='c'+Date.now().toString(36);S.list.push({id,n,d:'artifact_1',u:0,t:0});S.sel=id},'Pedina creata: scegli la sua immagine');if(adding)openGal('');else change(()=>{cur().n=n})};
 let armedDel=0;$('del').onclick=()=>{if(Date.now()-armedDel>2500){armedDel=Date.now();toast('Tocca di nuovo Elimina per confermare');return}
   if(S.list.length<2)return;armedDel=0;change(()=>{const id=cur().id;S.list=S.list.filter(x=>x.id!==id);S.sel=S.list[0].id},'Pedina tolta')};
 let pinMode='';
