@@ -67,7 +67,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .step{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.step button{min-width:48px}.step .num{font-size:34px;min-width:2ch;text-align:center}
 .life{font-size:clamp(48px,12vw,72px)!important}
 .ml{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.ml:last-child{border:0}.ml small{display:block;color:var(--soft);font-size:13px}.ml .num{font-size:26px}
-.mana{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.mana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.A{background:var(--hay);color:#2a2205}
 .pip{display:grid;gap:4px;justify-items:center}
 .pip button{width:100%;min-height:58px;border-radius:50%;aspect-ratio:1;padding:0;font-size:22px;font-family:"Baloo 2",sans-serif;border:2px solid rgba(0,0,0,.25)}
 .pip .m{min-height:36px;border-radius:10px;aspect-ratio:auto;font-size:18px;background:var(--field2);border:0}
@@ -85,7 +85,7 @@ input[type=text]{font:inherit;font-size:16px;width:100%;min-height:48px;border-r
 .toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.show{opacity:1}
 a{color:inherit}
-@media(max-width:600px){.quick{grid-template-columns:repeat(3,minmax(0,1fr))}.mana{grid-template-columns:repeat(3,minmax(0,1fr))}.card{grid-template-columns:1fr}.toks{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.quick{grid-template-columns:repeat(3,minmax(0,1fr))}.mana{grid-template-columns:repeat(4,minmax(0,1fr))}.card{grid-template-columns:1fr}.toks{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}button:active{transform:none}}
 </style>
 </head>
@@ -122,7 +122,7 @@ a{color:inherit}
       <div>
         <h3 style="margin-top:0">Tesori <span class="big" id="trN">0</span></h3>
         <div class="row" style="margin-top:0"><button id="trSac" class="gold">Sacrifica un Tesoro per un mana</button><button id="trAdd">Crea un Tesoro</button></div>
-        <p class="note">Il tesoro sacrificato viene tolto dalle stappate e il mana va nel contatore del mana fluttuante.</p>
+        <p class="note">Il tesoro sacrificato viene tolto dalle stappate e diventa un mana ★ di qualsiasi colore nel mana fluttuante.</p>
         <div class="stat note">Tesori sacrificati in questa partita: <strong id="trUsed">0</strong></div>
       </div>
     </div>
@@ -150,7 +150,7 @@ a{color:inherit}
 
   <section class="panel">
     <div class="top"><h3 style="margin:0">Mana fluttuante <span class="big" id="nMana">0</span></h3><button id="manaClr">Svuota (fine fase)</button></div>
-    <p class="note" style="margin-bottom:10px">Tocca il simbolo per aggiungere, il numero sotto per togliere uno.</p>
+    <p class="note" style="margin-bottom:10px">Tocca il simbolo per aggiungere, il numero sotto per togliere uno. ★ è il mana di qualsiasi colore, quello dei Tesori.</p>
     <div class="mana" id="mana"></div>
   </section>
 
@@ -209,7 +209,7 @@ a{color:inherit}
 
 <script>
 {
-const COLS=[['W','Bianco'],['U','Blu'],['B','Nero'],['R','Rosso'],['G','Verde'],['C','Incolore']];
+const COLS=[['A','Qualsiasi colore'],['W','Bianco'],['U','Blu'],['B','Nero'],['R','Rosso'],['G','Verde'],['C','Incolore']];
 const STEPS=[1,2,5,10,15,30];
 const KEY='pedine-avido-v1',IKEY='pedine-avido-img-v1';
 const MULTS=[['AP','Anointed Procession','pedine ×2'],['PL','Parallel Lives','pedine ×2'],['DS','Doubling Season','pedine ×2'],['MG','Mondrak, Glory Dominus','pedine ×2'],['PV','Primal Vigor','pedine ×2 (anche agli avversari)'],['GEN','Moltiplicatore generico','×N su tutto, regolalo a mano']];
@@ -282,7 +282,7 @@ const VSRC=Object.fromEntries(VARS.map(v=>[v.id,v.src]));
 
 const BASE=[['d5','Drago 5/5','dragon55_1'],['d6','Drago 6/6','dragon66_1'],['tr','Tesoro','treasure_4'],['fa','Fatina 1/1','faerie_1'],['ar','Creatura artefatto','artifact_1']];
 const blankM=()=>({AP:0,PL:0,DS:0,MG:0,PV:0,GEN:1});
-const blank=()=>({sel:'d5',list:BASE.map(([id,n,d])=>({id,n,d,u:0,t:0})),life:20,bb:0,used:0,mq:false,m:blankM(),mana:{W:0,U:0,B:0,R:0,G:0,C:0}});
+const blank=()=>({sel:'d5',list:BASE.map(([id,n,d])=>({id,n,d,u:0,t:0})),life:20,bb:0,used:0,mq:false,m:blankM(),mana:{A:0,W:0,U:0,B:0,R:0,G:0,C:0}});
 let S=blank(),target='u',sign=1,hist=[],IM={img:{},up:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.list))S=Object.assign(blank(),s,{mana:Object.assign(blank().mana,s.mana||{}),m:Object.assign(blankM(),s.m||{})})}catch(e){}
 try{const i=JSON.parse(localStorage.getItem(IKEY));if(i&&i.img)IM={img:i.img,up:Array.isArray(i.up)?i.up:[]}}catch(e){}
@@ -302,7 +302,7 @@ const imgOf=x=>res(IM.img[x.id])||res(x.d)||VSRC.th;
 const tokF=()=>{const m=S.m;return 2**(m.AP+m.PL+m.DS+m.MG+m.PV)*m.GEN};
 
 $('quick').innerHTML=STEPS.map(n=>`<button data-q="${n}"></button>`).join('');
-$('mana').innerHTML=COLS.map(([c,n])=>`<div class="pip"><button class="${c}" data-add="${c}" aria-label="Aggiungi ${n}">${c}</button><button class="m" data-sub="${c}" aria-label="Togli ${n}">0</button></div>`).join('');
+$('mana').innerHTML=COLS.map(([c,n])=>`<div class="pip"><button class="${c}" data-add="${c}" aria-label="Aggiungi ${n}">${c==='A'?'★':c}</button><button class="m" data-sub="${c}" aria-label="Togli ${n}">0</button></div>`).join('');
 $('pick').innerHTML=COLS.map(([c,n])=>`<div class="pip"><button class="${c}" data-pick="${c}" aria-label="${n}">${c}</button></div>`).join('');
 $('mults').innerHTML=MULTS.map(([k,n,d])=>`<div class="ml"><div><strong>${n}</strong><small>${d}</small></div><div class="step"><button data-mm="${k}" aria-label="Meno ${n}">−</button><span class="num" id="m_${k}">0</span><button data-mp="${k}" aria-label="Più ${n}">+</button></div></div>`).join('');
 const MV=[1,2,5,10,'all'];
@@ -346,7 +346,7 @@ $('tapRow').onclick=e=>{const b=e.target.closest('[data-tap]');if(b)move('u','t'
 $('untapRow').onclick=e=>{const b=e.target.closest('[data-untap]');if(b)move('t','u',b.dataset.untap)};
 $('untapAll').onclick=()=>change(()=>{for(const x of S.list){x.u+=x.t;x.t=0}},'Tutte le pedine stappate');
 
-$('trSac').onclick=()=>{if(!tok('tr')||!tok('tr').u)return;$('dlgMana').classList.add('open');document.querySelector('[data-pick]').focus()};
+$('trSac').onclick=()=>{if(!tok('tr')||!tok('tr').u)return;change(()=>{tok('tr').u--;S.used++;S.mana.A++},'Tesoro sacrificato: +1 mana di qualsiasi colore')};
 $('pick').onclick=e=>{const b=e.target.closest('[data-pick]');if(!b)return;$('dlgMana').classList.remove('open');
   change(()=>{tok('tr').u--;S.used++;S.mana[b.dataset.pick]++},'Tesoro sacrificato: +1 mana '+b.dataset.pick)};
 $('pickNo').onclick=()=>$('dlgMana').classList.remove('open');
