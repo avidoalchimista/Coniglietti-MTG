@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedinelle tesorini</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%20cx%3D%22.5%22%20cy%3D%22.42%22%20r%3D%22.65%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23a3301f%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234a120c%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2222%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2242%22%20fill%3D%22none%22%20stroke%3D%22%23f2c230%22%20stroke-width%3D%222%22%20opacity%3D%22.5%22/%3E%3Cg%20fill%3D%22%23f2c230%22%3E%3Cpath%20d%3D%22M48%2054L14%2020Q26%2022%2030%2030Q32%2020%2038%2014Q42%2026%2046%2030Q48%2018%2058%2010Q56%2030%2060%2048Z%22%20opacity%3D%22.75%22/%3E%3Cpath%20d%3D%22M56%2050L76%2026Q76%2040%2066%2052Z%22%20opacity%3D%22.6%22/%3E%3Cpath%20d%3D%22M34%2068Q16%2070%2012%2084L18%2080Q24%2073%2040%2072Z%22/%3E%3Cpath%20d%3D%22M12%2084L5%2087L9%2079Z%22/%3E%3Cpath%20d%3D%22M30%2070Q40%2052%2058%2050Q68%2052%2066%2062Q60%2074%2044%2074Q34%2074%2030%2070Z%22/%3E%3Cpath%20d%3D%22M58%2056Q62%2040%2066%2032Q70%2024%2078%2022L90%2025L85%2030H78Q73%2033%2071%2042Q69%2054%2064%2062Z%22/%3E%3Cpath%20d%3D%22M76%2023L71%2013L80%2021ZM81%2023L80%2014L85%2023Z%22/%3E%3Cpath%20d%3D%22M42%2072L38%2084H45L49%2072ZM57%2070L59%2084H65L63%2066Z%22/%3E%3Ccircle%20cx%3D%2282%22%20cy%3D%2225.5%22%20r%3D%221.3%22%20fill%3D%22%234a120c%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6b1f17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pedinelle">
+<meta name="claude:search" content="Pedinelle tesorini: contatore di pedine per partite di Magic: The Gathering. Tiene il conto di draghi 5/5 e 6/6, tesori, fatine 1/1 nere di Bitterblossom e creature artefatto, tappate e stappate, con tasti rapidi, moltiplicatori, punti vita e mana fluttuante. Ogni contatore mostra l'immagine ufficiale della pedina, che si può cambiare con altre versioni o con una foto dal telefono. Grafica scura da tana del drago con accenti oro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tavolo da gioco tra amici, rapido e allegro, niente fronzoli durante la partita
+   IDEA: la fila di pedine accanto al mazzo; tappata = girata di lato, come nell'app dei conigli
+   PICTURE: i due contatori grandi con la pedina dritta e la pedina girata, sopra la fila delle pedine
+   COLOUR and TYPE: rosso brace profondo, oro tesoro come accento, bianco; Baloo 2 + Nunito Sans
+   LAYOUT: pedine in cima, contatori, tasti sotto col pollice, poi tesori, fatine, moltiplicatori, mana */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#150f0e);--ink:light-dark(#221614,#f4ece8);--soft:light-dark(#6d5a55,#b9a7a1);
+--field:light-dark(#6b1f17,#3c1510);--field2:light-dark(#f6ebe6,#241917);--hay:#f2c230;--hay2:light-dark(#fff4cc,#3a3215);--line:light-dark(#ead8d0,#3a2a26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.num{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(26px,6vw,40px);color:#fff}h2{font-size:clamp(24px,5vw,32px);margin-bottom:12px;text-wrap:balance}h3{font-size:20px;margin:18px 0 6px}
+.band{padding:clamp(18px,4vw,48px) max(4vw,14px)}
+.wrap{max-width:980px;margin:0 auto}
+header{background:var(--field);color:#fff;padding:16px max(4vw,14px) 22px}
+header p{margin:4px 0 0;color:#f0d6cf;font-size:15px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:700;border:0;border-radius:14px;min-height:48px;padding:0 14px;cursor:pointer;color:inherit;background:var(--field2);touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--hay);outline-offset:2px}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.ghost{background:rgba(255,255,255,.14);color:#fff;min-height:44px;flex:none!important}
+.toks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:-6px}
+.tk{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:center;text-align:left;padding:8px 10px;border:3px solid transparent;min-height:64px}
+.tk.sel{border-color:var(--hay);background:var(--hay2)}
+.tk img{width:40px;border-radius:4px;display:block}
+.tk b{display:block;line-height:1.2}.tk small{color:var(--soft);font-weight:600;font-size:13px}
+.tk.add{grid-template-columns:1fr;text-align:center;border:2px dashed var(--line);background:none}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
+.head .row{margin:0}.head .row button{flex:none}
+.counters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ctr{border-radius:22px;padding:14px;text-align:center;border:3px solid transparent;background:var(--field2);transition:border-color .15s}
+.ctr.sel{border-color:var(--hay);background:var(--hay2)}
+.art{height:112px;display:grid;place-items:center}.art img{height:96px;border-radius:6px;box-shadow:0 4px 10px rgba(0,0,0,.3);transition:transform .25s}.art img.tap{transform:rotate(90deg) scale(.8)}
+.ctr .num{font-size:clamp(56px,16vw,96px);font-weight:800}
+.ctr .lab{font-weight:700;font-size:16px}
+.tot{text-align:center;color:var(--soft);margin:10px 0 0;font-size:15px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 10px}
+.seg button.on{background:var(--field);color:#fff}
+.quick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.quick button{min-height:58px;font-size:20px;font-family:"Baloo 2",sans-serif;background:var(--hay);color:#2a2205}
+.quick.minus button{background:var(--field2);color:var(--ink)}
+.lbl{margin:14px 0 6px;font-weight:700;font-size:15px;color:var(--soft)}.mv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.mv button{min-height:52px;font-family:"Baloo 2",sans-serif;font-size:18px}#tapRow button{background:var(--field);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.row button{flex:1 1 140px}
+.gold{background:var(--hay)!important;color:#2a2205!important}
+.panel{border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:16px}
+.card{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:start}
+.card img{width:110px;border-radius:6px;display:block;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:10px}
+.step{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.step button{min-width:48px}.step .num{font-size:34px;min-width:2ch;text-align:center}
+.life{font-size:clamp(48px,12vw,72px)!important}
+.ml{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.ml:last-child{border:0}.ml small{display:block;color:var(--soft);font-size:13px}.ml .num{font-size:26px}
+.mana{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.pip{display:grid;gap:4px;justify-items:center}
+.pip button{width:100%;min-height:58px;border-radius:50%;aspect-ratio:1;padding:0;font-size:22px;font-family:"Baloo 2",sans-serif;border:2px solid rgba(0,0,0,.25)}
+.pip .m{min-height:36px;border-radius:10px;aspect-ratio:auto;font-size:18px;background:var(--field2);border:0}
+.W{background:#f8f3da;color:#222}.U{background:#3d7fc4;color:#fff}.B{background:#2b2626;color:#fff}.R{background:#d4472f;color:#fff}.G{background:#3f8f4a;color:#fff}.C{background:#b8b3ad;color:#222}
+.big{font-size:22px}
+.note{font-size:14px;color:var(--soft);margin:8px 0 0}
+.explain p,.explain li{max-width:68ch}.explain li{margin:6px 0}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;padding:16px;z-index:9}
+.dlg.open{display:grid}.dlg>div{background:var(--bg);border-radius:22px;padding:18px;max-width:520px;width:100%;max-height:90vh;overflow:auto}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.gal button{padding:4px;border:3px solid transparent;border-radius:10px;background:var(--field2);min-height:0}
+.gal button.on{border-color:var(--hay)}.gal img{width:100%;display:block;border-radius:5px}
+.gal small{display:block;font-size:13px;font-weight:600;line-height:1.2;padding:3px 0}
+input[type=text]{font:inherit;font-size:16px;width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);padding:0 12px;background:var(--bg);color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+a{color:inherit}
+@media(max-width:600px){.quick{grid-template-columns:repeat(3,minmax(0,1fr))}.mana{grid-template-columns:repeat(3,minmax(0,1fr))}.card{grid-template-columns:1fr}.toks{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}button:active{transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div><h1><img src="icon-192.png" alt="" width="40" height="40" style="vertical-align:-8px;border-radius:9px;margin-right:8px">Pedinelle tesorini</h1><p>Draghi, tesori, fatine e artefatti</p></div>
+  <div class="row" style="margin:0"><button class="ghost" id="undo">↶ Annulla</button><button class="ghost" id="reset">Azzera</button></div>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <div class="toks" id="toks"></div>
+
+  <div class="head">
+    <h2 id="selName" style="margin:0">Drago 5/5</h2>
+    <div class="row"><button id="pickImg">🖼 Cambia immagine</button><button id="ren" hidden>Rinomina</button><button id="del" hidden>Elimina</button></div>
+  </div>
+  <div class="counters">
+    <button class="ctr sel" id="cU" aria-label="Seleziona stappate"><div class="art"><img id="imU" alt=""></div><div class="num" id="nU">0</div><div class="lab">Stappate</div></button>
+    <button class="ctr" id="cT" aria-label="Seleziona tappate"><div class="art"><img id="imT" alt="" class="tap"></div><div class="num" id="nT">0</div><div class="lab">Tappate</div></button>
+  </div>
+  <p class="tot">Totale: <strong id="nTot">0</strong> · tutte le pedine in campo: <strong id="nAll">0</strong></p>
+
+  <div class="seg"><button id="mAdd" class="on">＋ Aggiungi</button><button id="mSub">− Togli</button></div>
+  <div class="quick" id="quick"></div>
+  <p class="lbl">Tappa (stappate → tappate)</p>
+  <div class="mv" id="tapRow"></div>
+  <p class="lbl">Stappa (tappate → stappate)</p>
+  <div class="mv" id="untapRow"></div>
+  <div class="row"><button id="untapAll" class="gold">Nuovo turno: stappa tutte le pedine</button></div>
+
+  <section class="panel" id="trBox">
+    <div class="card">
+      <img id="trImg" alt="Pedina Tesoro">
+      <div>
+        <h3 style="margin-top:0">Tesori <span class="big" id="trN">0</span></h3>
+        <div class="row" style="margin-top:0"><button id="trSac" class="gold">Sacrifica un Tesoro per un mana</button><button id="trAdd">Crea un Tesoro</button></div>
+        <p class="note">Il tesoro sacrificato viene tolto dalle stappate e il mana va nel contatore del mana fluttuante.</p>
+        <div class="stat note">Tesori sacrificati in questa partita: <strong id="trUsed">0</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="card">
+      <img id="faImg" alt="Pedina Fatina">
+      <div>
+        <h3 style="margin-top:0">Bitterblossom e punti vita</h3>
+        <div class="step"><span>Vita:</span><button data-life="-5">−5</button><button data-life="-1">−1</button><span class="num life" id="nLife">20</span><button data-life="1">+1</button><button data-life="5">+5</button></div>
+        <div id="bbBox"><div class="step" style="margin-top:10px"><span>Bitterblossom in campo:</span><button id="bbM" aria-label="Una Bitterblossom in meno">−</button><span class="num" id="nBB">0</span><button id="bbP" aria-label="Una Bitterblossom in più">+</button></div>
+        <div class="row"><button id="upk" class="gold">Mantenimento</button></div>
+        <p class="note" id="upkNote"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="top"><h3 style="margin:0">Moltiplicatore <span class="big" id="nMult">×1</span></h3><button id="multClr">Togli tutti</button></div>
+    <p class="note" style="margin-bottom:6px">Ogni raddoppiatore in gioco moltiplica ×2 le pedine create; due fanno ×4, tre ×8. Vale per il mantenimento di Bitterblossom e per "Crea un Tesoro".</p>
+    <div id="mults"></div>
+    <label class="chk"><input type="checkbox" id="mQuick" style="width:22px;height:22px;flex:none"> <span>Moltiplica anche i tasti rapidi quando aggiungi</span></label>
+  </section>
+
+  <section class="panel">
+    <div class="top"><h3 style="margin:0">Mana fluttuante <span class="big" id="nMana">0</span></h3><button id="manaClr">Svuota (fine fase)</button></div>
+    <p class="note" style="margin-bottom:10px">Tocca il simbolo per aggiungere, il numero sotto per togliere uno.</p>
+    <div class="mana" id="mana"></div>
+  </section>
+
+  <section class="panel" id="admBox">
+    <div class="top"><h3 style="margin:0" id="admT">Modalità admin</h3><button id="admBtn">🔒 Entra</button></div>
+    <p class="note" id="admNote">Entra in modalità admin per aggiungere qualsiasi pedina (Myr, Zombie, Cibi, Indizi...), toglierle dalla schermata iniziale o rinominarle.</p>
+    <div id="admTools" hidden>
+      <div class="row"><button id="admAdd" class="gold">+ Nuova pedina</button><button id="admBase">Rimetti le pedine di base</button><button id="admPin">Imposta PIN</button></div>
+      <p class="note">Tocca una pedina in alto, poi usa Rinomina o Elimina accanto al nome. Per la foto usa Cambia immagine → Carica una foto.</p>
+    </div>
+  </section>
+</div></main>
+
+<section class="band explain" style="background:var(--field2)"><div class="wrap">
+  <h2>Le tue pedine in breve</h2>
+  <ul>
+    <li><strong>Bitterblossom</strong> è la carta delle fatine: incantesimo tribale Fata da {1}{B}. All'inizio del tuo mantenimento perdi 1 punto vita e crei una pedina Fatina Ladra 1/1 nera con volare. Con più copie il trigger arriva una volta per copia. Il tasto "Mantenimento" fa tutto insieme: toglie la vita e aggiunge le fatine stappate, già moltiplicate.</li>
+    <li><strong>Le pedine create nel mantenimento</strong> non possono attaccare in quel turno (debolezza da evocazione), ma possono bloccare dal turno avversario.</li>
+    <li><strong>Tesoro</strong>: artefatto con "{T}, sacrifica questo artefatto: aggiungi un mana di qualsiasi colore". È un'abilità di mana, quindi si usa anche mentre lanci una magia e non soffre di debolezza da evocazione.</li>
+    <li><strong>Draghi 5/5 e 6/6</strong>: pedine creatura Drago rosse con volare. Tienile su contatori separati, così sai subito quanta forza hai in aria.</li>
+    <li><strong>Creature artefatto</strong>: il contatore generico va bene per Thopter, Servi, Costrutti, Golem. In modalità admin (in fondo alla pagina) aggiungi qualsiasi pedina, la rinomini o la togli dalla schermata iniziale, e puoi proteggerla con un PIN.</li>
+    <li><strong>Immagini</strong>: tocca "Cambia immagine" per scegliere fra le pedine ufficiali (4 per tipo) o quelle disegnate, oppure "Carica una foto" per usare la foto della tua pedina vera o un'immagine scaricata. La foto resta salvata su questo telefono.</li>
+  </ul>
+  <p class="note">Testo verificato su <a href="https://scryfall.com/search?q=%21bitterblossom">Scryfall: Bitterblossom</a>. Le immagini ufficiali delle pedine vengono da <a href="https://scryfall.com/search?q=t%3Atoken">Scryfall</a>; ci sono anche alcune pedine disegnate apposta. Il conteggio resta salvato su questo telefono.</p>
+</div></section>
+
+<div class="dlg" id="dlgMana" role="dialog" aria-modal="true" aria-labelledby="dmT"><div>
+  <h3 id="dmT" style="margin-top:0">Di che colore è il mana?</h3>
+  <div class="mana" id="pick"></div>
+  <div class="row"><button id="pickNo">Annulla</button></div>
+</div></div>
+<div class="dlg" id="dlgImg" role="dialog" aria-modal="true" aria-labelledby="diT"><div>
+  <h3 id="diT" style="margin-top:0">Immagine della pedina</h3>
+  <div class="row" style="margin:0 0 12px"><button id="upBtn" class="gold">📷 Carica una foto</button><button id="imgClose">Fatto</button></div>
+  <input type="file" id="upFile" accept="image/*" hidden>
+  <div class="gal" id="gal"></div>
+</div></div>
+<div class="dlg" id="dlgName" role="dialog" aria-modal="true" aria-labelledby="dnT"><div>
+  <h3 id="dnT" style="margin-top:0">Nome del contatore</h3>
+  <form id="nameForm"><input type="text" id="nameIn" maxlength="30" autocomplete="off">
+  <div class="row"><button type="submit" class="gold">Salva</button><button type="button" id="nameNo">Annulla</button></div></form>
+</div></div>
+<div class="dlg" id="dlgPin" role="dialog" aria-modal="true" aria-labelledby="dpT"><div>
+  <h3 id="dpT" style="margin-top:0">PIN admin</h3>
+  <form id="pinForm"><input type="text" id="pinIn" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="PIN">
+  <p class="note" id="pinNote"></p>
+  <div class="row"><button type="submit" class="gold">OK</button><button type="button" id="pinNo">Annulla</button></div></form>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const COLS=[['W','Bianco'],['U','Blu'],['B','Nero'],['R','Rosso'],['G','Verde'],['C','Incolore']];
+const STEPS=[1,2,5,10,15,30];
+const KEY='pedine-avido-v1',IKEY='pedine-avido-img-v1';
+const MULTS=[['AP','Anointed Procession','pedine ×2'],['PL','Parallel Lives','pedine ×2'],['DS','Doubling Season','pedine ×2'],['MG','Mondrak, Glory Dominus','pedine ×2'],['PV','Primal Vigor','pedine ×2 (anche agli avversari)'],['GEN','Moltiplicatore generico','×N su tutto, regolalo a mano']];
+
+/* ---- disegni delle pedine (SVG originali) ---- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sky=(a,b)=>`<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="100" height="72" fill="url(#s)"/>`;
+const dragon=(a,b,body,belly,fire)=>sky(a,b)+`<path d="M0 72L18 50L30 60L48 42L66 62L80 48L100 64V72Z" fill="#0005"/>
+<path d="M44 36L28 6L40 14L46 2L53 16L62 9L58 36Z" fill="${body}" opacity=".75"/>
+<path d="M30 44L10 62Q22 54 36 48Z" fill="${body}"/>
+<path d="M40 50L37 60H42L45 51ZM55 50L55 60H60L60 49Z" fill="${body}"/>
+<path d="M28 44Q46 30 66 36Q72 46 58 51Q42 55 28 44Z" fill="${body}"/>
+<path d="M62 39Q69 24 80 19L92 21L87 27H80Q74 32 69 45Z" fill="${body}"/>
+<path d="M78 19L76 12L82 18ZM84 20L85 13L88 20Z" fill="${body}"/>
+<path d="M33 46Q48 41 63 43" stroke="${belly}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M50 34L34 12L48 30Z" fill="#fff3"/><circle cx="83" cy="22.5" r="1.3" fill="#ffe14a"/>`+(fire?`<path d="M92 22Q99 24 100 32Q96 27 89 26Z" fill="#ffb02e"/><path d="M92 23Q97 25 98 29Q95 27 90 25Z" fill="#fff1a8"/>`:'');
+const chest=()=>sky('#4a2c16','#1c1009')+`<circle cx="50" cy="36" r="30" fill="#f2c23033"/>
+<circle cx="40" cy="30" r="5" fill="#f5cd3c"/><circle cx="52" cy="27" r="5.5" fill="#ffd84d"/><circle cx="62" cy="31" r="5" fill="#e8b628"/><circle cx="47" cy="33" r="4" fill="#e8b628"/><path d="M57 24l3 4-3 4-3-4z" fill="#4fd1c5"/>
+<path d="M28 36H72V60H28Z" fill="#7a4a22" stroke="#3d2310" stroke-width="1.5"/><path d="M26 30Q50 16 74 30V37H26Z" fill="#8f5a2b" stroke="#3d2310" stroke-width="1.5" transform="rotate(-12 26 37)"/>
+<path d="M28 44H72M47 36V60M53 36V60" stroke="#d4a233" stroke-width="3"/><rect x="46" y="45" width="8" height="8" rx="1" fill="#f2c230" stroke="#3d2310"/>`;
+const coins=()=>sky('#2a1a3a','#120b18')+`<ellipse cx="50" cy="64" rx="44" ry="10" fill="#b8861b"/>`+
+[[30,58],[46,60],[62,58],[76,60],[22,62],[38,52],[54,50],[68,53],[46,44],[60,42],[52,36]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="8" ry="4" fill="#f5cd3c" stroke="#9c6f12" stroke-width=".8"/><ellipse cx="${x}" cy="${y-.6}" rx="4.5" ry="2" fill="none" stroke="#fff6" stroke-width=".7"/>`).join('')+
+`<path d="M34 34l6 6-6 6-6-6z" fill="#e0405a"/><path d="M70 30l5 5-5 5-5-5z" fill="#4fd1c5"/><path d="M50 14l1.4 4 4 1.4-4 1.4-1.4 4-1.4-4-4-1.4 4-1.4z" fill="#fff"/>`;
+const faerie=(a,b,wing,moon)=>sky(a,b)+(moon?`<circle cx="78" cy="16" r="9" fill="#f3efd8"/><circle cx="82" cy="13" r="8" fill="${a}"/>`:'')+
+`<path d="M0 66Q20 56 34 64T70 60T100 66V72H0Z" fill="#0008"/>
+<path d="M8 70Q14 50 26 42M26 42Q22 36 26 30M18 56Q10 50 12 44" stroke="#1a0f12" stroke-width="2" fill="none"/>
+<circle cx="26" cy="30" r="3.5" fill="#8b1a3a"/><circle cx="12" cy="44" r="3" fill="#8b1a3a"/><circle cx="26" cy="42" r="2.6" fill="#a3244a"/>
+<g transform="translate(56 34)"><ellipse cx="-11" cy="-8" rx="13" ry="6" transform="rotate(-30)" fill="${wing}" opacity=".55"/><ellipse cx="11" cy="-8" rx="13" ry="6" transform="rotate(30)" fill="${wing}" opacity=".55"/>
+<ellipse cx="-8" cy="5" rx="9" ry="4" transform="rotate(25)" fill="${wing}" opacity=".45"/><ellipse cx="8" cy="5" rx="9" ry="4" transform="rotate(-25)" fill="${wing}" opacity=".45"/>
+<path d="M-3 -2Q0 -5 3 -2L5 14L2 13L0 22L-2 13L-5 14Z" fill="#141014"/><circle cx="0" cy="-7" r="4" fill="#141014"/><path d="M-3 -10L-6 -16L-1 -11ZM3 -10L6 -16L1 -11Z" fill="#141014"/>
+<circle cx="-1.4" cy="-7.4" r=".8" fill="#c7f"/><circle cx="1.4" cy="-7.4" r=".8" fill="#c7f"/><path d="M4 2L13 -6" stroke="#ccd" stroke-width="1.2"/></g>`+
+[[20,14],[40,8],[66,40],[88,34],[10,26]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".9" fill="#fff"/>`).join('');
+const thopter=()=>sky('#8ec5e8','#e6f2f7')+`<ellipse cx="22" cy="58" rx="22" ry="6" fill="#fff"/><ellipse cx="80" cy="62" rx="26" ry="7" fill="#fff"/>
+<g transform="translate(50 36)"><ellipse cx="-16" cy="-8" rx="18" ry="4" transform="rotate(-18)" fill="#efe6d2" stroke="#8a6a35" stroke-width=".8"/><ellipse cx="16" cy="-8" rx="18" ry="4" transform="rotate(18)" fill="#efe6d2" stroke="#8a6a35" stroke-width=".8"/>
+<ellipse cx="-13" cy="4" rx="12" ry="3" transform="rotate(14)" fill="#e2d6bc" stroke="#8a6a35" stroke-width=".8"/><ellipse cx="13" cy="4" rx="12" ry="3" transform="rotate(-14)" fill="#e2d6bc" stroke="#8a6a35" stroke-width=".8"/>
+<ellipse cx="0" cy="0" rx="5" ry="12" fill="#c99a4b" stroke="#6b4c1e"/><circle cx="0" cy="-12" r="4.5" fill="#b8863a" stroke="#6b4c1e"/><circle cx="0" cy="-12" r="2" fill="#5ad1ff"/><path d="M-3 12L0 22L3 12Z" fill="#8a6a35"/></g>`;
+const servo=()=>sky('#3b3f46','#1d1f23')+`<path d="M0 60H100V72H0Z" fill="#2a2522"/><circle cx="20" cy="22" r="10" fill="none" stroke="#6e6a62" stroke-width="3" stroke-dasharray="4 3"/><circle cx="84" cy="18" r="7" fill="none" stroke="#6e6a62" stroke-width="3" stroke-dasharray="3 3"/>
+<g transform="translate(50 40)"><rect x="-9" y="-2" width="18" height="15" rx="3" fill="#c9a24e" stroke="#5c4415"/><rect x="-8" y="-18" width="16" height="13" rx="4" fill="#d8b25c" stroke="#5c4415"/><circle cx="-3" cy="-12" r="2.4" fill="#55e0ff"/><circle cx="3" cy="-12" r="2.4" fill="#55e0ff"/>
+<path d="M0 -18V-24" stroke="#5c4415" stroke-width="1.5"/><circle cx="0" cy="-25" r="2" fill="#f2c230"/><path d="M-9 2L-16 10M9 2L16 10M-5 13L-7 20M5 13L7 20" stroke="#5c4415" stroke-width="3" stroke-linecap="round"/><circle cx="0" cy="5" r="3" fill="#8a6a2e"/></g>`;
+const golem=(c1,c2,core)=>sky('#5d6b73','#262c30')+`<path d="M0 62H100V72H0Z" fill="#1d2124"/>
+<g transform="translate(50 38)"><rect x="-17" y="-14" width="34" height="28" rx="4" fill="${c1}" stroke="#1b1b1b"/><rect x="-10" y="-28" width="20" height="14" rx="3" fill="${c2}" stroke="#1b1b1b"/>
+<rect x="-6" y="-23" width="12" height="3" rx="1" fill="${core}"/><rect x="-29" y="-12" width="11" height="26" rx="4" fill="${c2}" stroke="#1b1b1b"/><rect x="18" y="-12" width="11" height="26" rx="4" fill="${c2}" stroke="#1b1b1b"/>
+<rect x="-14" y="14" width="11" height="12" rx="2" fill="${c2}" stroke="#1b1b1b"/><rect x="3" y="14" width="11" height="12" rx="2" fill="${c2}" stroke="#1b1b1b"/><circle cx="0" cy="0" r="5.5" fill="${core}"/><circle cx="0" cy="0" r="9" fill="${core}" opacity=".25"/></g>`;
+const card=(name,type,rules,pt,frame,art)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 63 88"><rect width="63" height="88" rx="3.5" fill="#151515"/><rect x="2.5" y="2.5" width="58" height="83" rx="2.5" fill="${frame}"/>
+<rect x="4" y="4" width="55" height="7" rx="1.5" fill="#f3efe6"/><text x="6" y="9.3" font-size="4.8" font-family="Georgia,serif" font-weight="700" fill="#111">${esc(name)}</text>
+<svg x="4" y="12.5" width="55" height="40" viewBox="0 0 100 72" preserveAspectRatio="xMidYMid slice">${art}</svg>
+<rect x="4" y="54" width="55" height="6" rx="1.5" fill="#f3efe6"/><text x="6" y="58.3" font-size="3.4" font-family="Georgia,serif" fill="#111">${esc(type)}</text>
+<rect x="5" y="61.5" width="53" height="21" rx="1" fill="#faf7f0" opacity=".92"/>${rules.map((l,i)=>`<text x="7" y="${67+i*4.6}" font-size="3.5" font-family="Georgia,serif" fill="#111">${esc(l)}</text>`).join('')}
+${pt?`<rect x="44" y="77" width="16" height="8" rx="2" fill="#f3efe6" stroke="#111" stroke-width=".4"/><text x="52" y="83" text-anchor="middle" font-size="5.4" font-family="Georgia,serif" font-weight="700" fill="#111">${pt}</text>`:''}</svg>`;
+const uri=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
+const RED='#b8402c',BLK='#2b2626',GLD='#c9a646',ART='#a9a59e';
+const VARS=[
+ ['dr5a','Drago 5/5 rosso',card('Drago','Pedina Creatura — Drago',['Volare'],'5/5',RED,dragon('#f08a4b','#5a1a22','#b3261e','#f2b25c'))],
+ ['dr5b','Drago 5/5 notte',card('Drago','Pedina Creatura — Drago',['Volare'],'5/5',RED,dragon('#1b2450','#5a2a4a','#8e1c1c','#e88f4a'))],
+ ['dr6a','Drago 6/6 fuoco',card('Drago','Pedina Creatura — Drago',['Volare'],'6/6',RED,dragon('#ffb35c','#8a1f12','#7a1010','#ffcf6b',1))],
+ ['dr6b','Drago 6/6 oro',card('Drago','Pedina Creatura — Drago',['Volare'],'6/6',GLD,dragon('#2a1630','#7a2a1a','#c99a2e','#fff0a0',1))],
+ ['tr1','Tesoro forziere',card('Tesoro','Pedina Artefatto — Tesoro',['{T}, sacrifica questo artefatto:','aggiungi un mana di','qualsiasi colore.'],'',GLD,chest())],
+ ['tr2','Tesoro monete',card('Tesoro','Pedina Artefatto — Tesoro',['{T}, sacrifica questo artefatto:','aggiungi un mana di','qualsiasi colore.'],'',GLD,coins())],
+ ['fa1','Fatina Ladra luna',card('Fatina Ladra','Pedina Creatura — Fata Ladro',['Volare'],'1/1',BLK,faerie('#1c1430','#4a2050','#b9a3ff',1))],
+ ['fa2','Fatina Ladra rovi',card('Fatina Ladra','Pedina Creatura — Fata Ladro',['Volare'],'1/1',BLK,faerie('#3a0f22','#120a12','#ff8fb8',0))],
+ ['th','Thopter 1/1',card('Thopter','Pedina Creatura Artefatto — Thopter',['Volare'],'1/1',ART,thopter())],
+ ['sv','Servo 1/1',card('Servo','Pedina Creatura Artefatto — Servo',[],'1/1',ART,servo())],
+ ['co','Costrutto',card('Costrutto','Pedina Creatura Artefatto — Costrutto',['+1/+1 per ogni artefatto','che controlli.'],'0/0',ART,golem('#8b8f94','#73777c','#ff9b3d'))],
+ ['go','Golem 3/3',card('Golem','Pedina Creatura Artefatto — Golem',[],'3/3',ART,golem('#7a6b58','#665a4a','#5ad1ff'))]
+].map(([id,n,s])=>({id,n,src:uri(s)}));
+const OFF=[['dragon55','Drago 5/5'],['dragon66','Drago 6/6'],['treasure','Tesoro'],['faerie','Fatina Ladra 1/1'],['artifact','']];
+const ARTN=['Thopter 1/1','Servo 1/1','Costrutto 0/0','Golem 3/3'];
+VARS.unshift(...OFF.flatMap(([k,n])=>[1,2,3,4].map(i=>({id:k+'_'+i,n:(n||ARTN[i-1])+' · ufficiale '+(n?i:''),src:'img/'+k+'_'+i+'.jpg'}))));
+const VSRC=Object.fromEntries(VARS.map(v=>[v.id,v.src]));
+
+const BASE=[['d5','Drago 5/5','dragon55_1'],['d6','Drago 6/6','dragon66_1'],['tr','Tesoro','treasure_4'],['fa','Fatina 1/1','faerie_1'],['ar','Creatura artefatto','artifact_1']];
+const blankM=()=>({AP:0,PL:0,DS:0,MG:0,PV:0,GEN:1});
+const blank=()=>({sel:'d5',list:BASE.map(([id,n,d])=>({id,n,d,u:0,t:0})),life:20,bb:0,used:0,mq:false,m:blankM(),mana:{W:0,U:0,B:0,R:0,G:0,C:0}});
+let S=blank(),target='u',sign=1,hist=[],IM={img:{},up:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.list))S=Object.assign(blank(),s,{mana:Object.assign(blank().mana,s.mana||{}),m:Object.assign(blankM(),s.m||{})})}catch(e){}
+try{const i=JSON.parse(localStorage.getItem(IKEY));if(i&&i.img)IM={img:i.img,up:Array.isArray(i.up)?i.up:[]}}catch(e){}
+const OLDD={dr5a:'dragon55_1',dr6a:'dragon66_1',tr1:'treasure_4',treasure_1:'treasure_4',fa1:'faerie_1',th:'artifact_1'};for(const x of S.list)if(OLDD[x.d]&&BASE.some(b=>b[0]===x.id))x.d=OLDD[x.d];
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const saveIM=()=>{try{localStorage.setItem(IKEY,JSON.stringify(IM))}catch(e){toast('Memoria piena: togli qualche foto caricata')}};
+const push=()=>{hist.push(JSON.stringify(S));if(hist.length>200)hist.shift()};
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1700)};
+const tok=id=>S.list.find(x=>x.id===id);
+const AKEY='pedine-avido-admin-v1';let ADM={on:false,pin:''};try{const a=JSON.parse(localStorage.getItem(AKEY));if(a)ADM=Object.assign(ADM,a)}catch(e){}
+const saveADM=()=>{try{localStorage.setItem(AKEY,JSON.stringify(ADM))}catch(e){}};
+const cur=()=>tok(S.sel)||S.list[0]||(S.list.push({id:'c0',n:'Pedina',d:'artifact_1',u:0,t:0}),S.list[0]);
+const imgOf=x=>{const v=IM.img[x.id];if(v&&v.startsWith('up:')){const u=IM.up.find(p=>p.id===v.slice(3));if(u)return u.src}return VSRC[v]||VSRC[x.d]||VSRC.th};
+const tokF=()=>{const m=S.m;return 2**(m.AP+m.PL+m.DS+m.MG+m.PV)*m.GEN};
+
+$('quick').innerHTML=STEPS.map(n=>`<button data-q="${n}"></button>`).join('');
+$('mana').innerHTML=COLS.map(([c,n])=>`<div class="pip"><button class="${c}" data-add="${c}" aria-label="Aggiungi ${n}">${c}</button><button class="m" data-sub="${c}" aria-label="Togli ${n}">0</button></div>`).join('');
+$('pick').innerHTML=COLS.map(([c,n])=>`<div class="pip"><button class="${c}" data-pick="${c}" aria-label="${n}">${c}</button></div>`).join('');
+$('mults').innerHTML=MULTS.map(([k,n,d])=>`<div class="ml"><div><strong>${n}</strong><small>${d}</small></div><div class="step"><button data-mm="${k}" aria-label="Meno ${n}">−</button><span class="num" id="m_${k}">0</span><button data-mp="${k}" aria-label="Più ${n}">+</button></div></div>`).join('');
+const MV=[1,2,5,10,'all'];
+$('tapRow').innerHTML=MV.map(n=>`<button data-tap="${n}">${n==='all'?'Tutte':n}</button>`).join('');
+$('untapRow').innerHTML=MV.map(n=>`<button data-untap="${n}">${n==='all'?'Tutte':n}</button>`).join('');
+
+function render(){
+  const c=cur();S.sel=c.id;
+  $('toks').innerHTML=S.list.map(x=>`<button class="tk${x.id===c.id?' sel':''}" data-tk="${esc(x.id)}"><img src="${imgOf(x)}" alt=""><span><b>${esc(x.n)}</b><small>${x.u} stappate · ${x.t} tappate</small></span></button>`).join('')+(ADM.on||!S.list.length?`<button class="tk add" id="addTk">+ Nuova pedina</button>`:'');
+  $('selName').textContent=c.n;$('del').hidden=!ADM.on||S.list.length<2;$('ren').hidden=!ADM.on;
+  $('admTools').hidden=!ADM.on;$('admNote').hidden=ADM.on;$('admBtn').textContent=ADM.on?'🔓 Esci':'🔒 Entra';$('admT').textContent=ADM.on?'Modalità admin attiva':'Modalità admin';$('admPin').textContent=ADM.pin?'Cambia o togli PIN':'Imposta PIN';
+  const src=imgOf(c);$('imU').src=src;$('imT').src=src;$('imU').alt=$('imT').alt=c.n;
+  $('nU').textContent=c.u;$('nT').textContent=c.t;$('nTot').textContent=c.u+c.t;
+  $('nAll').textContent=S.list.reduce((a,x)=>a+x.u+x.t,0);
+  $('cU').classList.toggle('sel',target==='u');$('cT').classList.toggle('sel',target==='t');
+  $('mAdd').classList.toggle('on',sign>0);$('mSub').classList.toggle('on',sign<0);$('quick').classList.toggle('minus',sign<0);
+  for(const b of $('quick').children)b.textContent=(sign>0?'+':'−')+b.dataset.q;
+  for(const b of document.querySelectorAll('[data-tap]'))b.disabled=!c.u;for(const b of document.querySelectorAll('[data-untap]'))b.disabled=!c.t;
+  const tr=tok('tr'),fa=tok('fa');$('trBox').hidden=!tr;$('bbBox').hidden=!fa;$('faImg').hidden=!fa;
+  if(fa)$('faImg').src=imgOf(fa);
+  if(tr){$('trImg').src=imgOf(tr);$('trN').textContent=tr.u+tr.t;$('trSac').disabled=!tr.u;$('trUsed').textContent=S.used}
+  $('trAdd').textContent=`Crea un Tesoro (+${tokF()})`;
+  $('nLife').textContent=S.life;$('nBB').textContent=S.bb;$('upk').disabled=!S.bb;
+  $('upkNote').textContent=S.bb?`Con ${S.bb} Bitterblossom: −${S.bb} vita e +${S.bb*tokF()} fatine stappate${tokF()>1?` (×${tokF()})`:''}.`:'Segna quante Bitterblossom hai in campo, poi premi Mantenimento a ogni tuo turno.';
+  for(const[k]of MULTS)$('m_'+k).textContent=k==='GEN'?'×'+S.m.GEN:S.m[k];
+  $('nMult').textContent='×'+tokF();$('mQuick').checked=S.mq;
+  let m=0;for(const[k]of COLS){m+=S.mana[k];document.querySelector(`[data-sub="${k}"]`).textContent=S.mana[k]}
+  $('nMana').textContent=m;$('undo').disabled=!hist.length;
+  save();
+}
+function change(fn,msg){push();fn();render();if(msg)toast(msg)}
+
+$('toks').onclick=e=>{const b=e.target.closest('[data-tk]');if(b){S.sel=b.dataset.tk;render();return}
+  if(e.target.closest('#addTk'))openName(true)};
+$('cU').onclick=()=>{target='u';render()};$('cT').onclick=()=>{target='t';render()};
+$('mAdd').onclick=()=>{sign=1;render()};$('mSub').onclick=()=>{sign=-1;render()};
+$('quick').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const n=+b.dataset.q;
+  const k=sign>0&&S.mq?n*tokF():n;change(()=>{const c=cur();c[target]=Math.max(0,c[target]+sign*k)},k!==n?`+${k} pedine (×${tokF()})`:'')};
+const move=(from,to,v)=>{const c=cur(),n=Math.min(c[from],v==='all'?c[from]:+v);if(!n)return;change(()=>{c[from]-=n;c[to]+=n},(to==='t'?'Tappate ':'Stappate ')+n)};
+$('tapRow').onclick=e=>{const b=e.target.closest('[data-tap]');if(b)move('u','t',b.dataset.tap)};
+$('untapRow').onclick=e=>{const b=e.target.closest('[data-untap]');if(b)move('t','u',b.dataset.untap)};
+$('untapAll').onclick=()=>change(()=>{for(const x of S.list){x.u+=x.t;x.t=0}},'Tutte le pedine stappate');
+
+$('trSac').onclick=()=>{if(!tok('tr')||!tok('tr').u)return;$('dlgMana').classList.add('open');document.querySelector('[data-pick]').focus()};
+$('pick').onclick=e=>{const b=e.target.closest('[data-pick]');if(!b)return;$('dlgMana').classList.remove('open');
+  change(()=>{tok('tr').u--;S.used++;S.mana[b.dataset.pick]++},'Tesoro sacrificato: +1 mana '+b.dataset.pick)};
+$('pickNo').onclick=()=>$('dlgMana').classList.remove('open');
+$('trAdd').onclick=()=>{if(!tok('tr'))return;const g=tokF();change(()=>{tok('tr').u+=g},`+${g} Tesor${g>1?'i':'o'}`)};
+
+document.querySelectorAll('[data-life]').forEach(b=>b.onclick=()=>change(()=>{S.life+=+b.dataset.life}));
+$('bbP').onclick=()=>change(()=>{S.bb++});$('bbM').onclick=()=>{if(S.bb>0)change(()=>{S.bb--})};
+$('upk').onclick=()=>{const n=S.bb,g=n*tokF();if(!n||!tok('fa'))return;change(()=>{S.life-=n;tok('fa').u+=g},`−${n} vita, +${g} fatine`)};
+
+$('mults').onclick=e=>{const p=e.target.closest('[data-mp]'),m=e.target.closest('[data-mm]');
+  if(p)change(()=>{S.m[p.dataset.mp]++});
+  if(m){const k=m.dataset.mm,min=k==='GEN'?1:0;if(S.m[k]>min)change(()=>{S.m[k]--})}};
+$('multClr').onclick=()=>change(()=>{S.m=blankM()},'Moltiplicatori tolti');
+$('mQuick').onchange=e=>change(()=>{S.mq=e.target.checked});
+$('mana').onclick=e=>{const a=e.target.closest('[data-add]'),s=e.target.closest('[data-sub]');
+  if(a)change(()=>{S.mana[a.dataset.add]++});
+  if(s&&S.mana[s.dataset.sub]>0)change(()=>{S.mana[s.dataset.sub]--})};
+$('manaClr').onclick=()=>change(()=>{for(const[c]of COLS)S.mana[c]=0},'Mana svuotato');
+
+/* immagini */
+function gal(){const c=cur(),on=IM.img[c.id]||c.d;
+  $('gal').innerHTML=IM.up.map(u=>`<button data-v="up:${esc(u.id)}" class="${on==='up:'+u.id?'on':''}"><img src="${u.src}" alt=""><small>Tua foto · <span data-rm="${esc(u.id)}" style="text-decoration:underline">togli</span></small></button>`).join('')+
+  VARS.map(v=>`<button data-v="${v.id}" class="${on===v.id?'on':''}"><img src="${v.src}" alt=""><small>${v.n}</small></button>`).join('')}
+$('pickImg').onclick=()=>{gal();$('dlgImg').classList.add('open')};
+$('imgClose').onclick=()=>$('dlgImg').classList.remove('open');
+$('gal').onclick=e=>{const r=e.target.closest('[data-rm]');if(r){IM.up=IM.up.filter(u=>u.id!==r.dataset.rm);for(const k in IM.img)if(IM.img[k]==='up:'+r.dataset.rm)delete IM.img[k];saveIM();gal();render();return}
+  const b=e.target.closest('[data-v]');if(!b)return;IM.img[cur().id]=b.dataset.v;saveIM();gal();render()};
+$('upBtn').onclick=()=>$('upFile').click();
+$('upFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const url=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const h=360,w=Math.round(im.width*h/im.height),cv=document.createElement('canvas');cv.width=Math.min(w,500);cv.height=h;
+    cv.getContext('2d').drawImage(im,0,0,cv.width,h);URL.revokeObjectURL(url);const id=Date.now().toString(36);
+    IM.up.unshift({id,src:cv.toDataURL('image/jpeg',.8)});IM.up=IM.up.slice(0,12);IM.img[cur().id]='up:'+id;saveIM();gal();render();toast('Foto impostata')};
+  im.onerror=()=>toast('Immagine non leggibile');im.src=url};
+
+/* nomi e contatori nuovi */
+let adding=false;
+function openName(add){adding=add;$('dnT').textContent=add?'Nuovo contatore':'Rinomina contatore';$('nameIn').value=add?'':cur().n;$('dlgName').classList.add('open');$('nameIn').focus()}
+$('ren').onclick=()=>openName(false);$('nameNo').onclick=()=>$('dlgName').classList.remove('open');
+$('nameForm').onsubmit=e=>{e.preventDefault();const n=$('nameIn').value.trim();if(!n)return;$('dlgName').classList.remove('open');
+  if(adding)change(()=>{const id='c'+Date.now().toString(36);S.list.push({id,n,d:'artifact_1',u:0,t:0});S.sel=id},'Pedina creata: scegli la sua immagine');if(adding){gal();$('dlgImg').classList.add('open')}else change(()=>{cur().n=n})};
+let armedDel=0;$('del').onclick=()=>{if(Date.now()-armedDel>2500){armedDel=Date.now();toast('Tocca di nuovo Elimina per confermare');return}
+  if(S.list.length<2)return;armedDel=0;change(()=>{const id=cur().id;S.list=S.list.filter(x=>x.id!==id);S.sel=S.list[0].id},'Pedina tolta')};
+let pinMode='';
+const askPin=(mode,note)=>{pinMode=mode;$('pinIn').value='';$('pinNote').textContent=note;$('dlgPin').classList.add('open');$('pinIn').focus()};
+$('admBtn').onclick=()=>{if(ADM.on){ADM.on=false;saveADM();render();toast('Modalità admin chiusa');return}
+  if(ADM.pin)askPin('enter','Scrivi il PIN per entrare.');else{ADM.on=true;saveADM();render();toast('Modalità admin attiva')}};
+$('admPin').onclick=()=>askPin('set',ADM.pin?'Scrivi il nuovo PIN, o lascia vuoto per toglierlo.':'Scegli un PIN: servirà per entrare in modalità admin su questo telefono.');
+$('pinNo').onclick=()=>$('dlgPin').classList.remove('open');
+$('pinForm').onsubmit=e=>{e.preventDefault();const v=$('pinIn').value.trim();
+  if(pinMode==='enter'){if(v!==ADM.pin){$('pinNote').textContent='PIN sbagliato, riprova.';return}ADM.on=true;toast('Modalità admin attiva')}
+  else{ADM.pin=v;toast(v?'PIN impostato':'PIN tolto')}
+  $('dlgPin').classList.remove('open');saveADM();render()};
+$('admAdd').onclick=()=>openName(true);
+$('admBase').onclick=()=>{const miss=BASE.filter(b=>!tok(b[0]));if(!miss.length){toast('Le pedine di base ci sono già');return}
+  change(()=>{for(const[id,n,d]of miss)S.list.push({id,n,d,u:0,t:0})},'Pedine di base rimesse')};
+
+$('undo').onclick=()=>{if(!hist.length)return;S=JSON.parse(hist.pop());render();toast('Annullato')};
+let armed=0;$('reset').onclick=()=>{if(Date.now()-armed>2500){armed=Date.now();toast('Tocca di nuovo Azzera per confermare');return}
+  armed=0;change(()=>{const keep=S.list.map(x=>({...x,u:0,t:0}));S=blank();S.list=keep},'Partita azzerata')};
+
+for(const d of document.querySelectorAll('.dlg'))d.addEventListener('click',e=>{if(e.target===d)d.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.dlg.open').forEach(d=>d.classList.remove('open'))});
+render();
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>

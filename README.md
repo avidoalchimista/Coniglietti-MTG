@@ -19,3 +19,10 @@ Contatore per il mazzo conigli di Magic: The Gathering, con **Baylen, the Haymak
 - **Offline:** scarica il repository (Code → Download ZIP), estrailo e apri `index.html`.
 
 Le immagini delle carte sono foto delle carte del mazzo. Magic: The Gathering è un marchio di Wizards of the Coast; questo è un progetto amatoriale non ufficiale.
+
+## Pedinelle tesorini
+
+Seconda app, nella cartella `pedinelle/`: contatori per pedine Drago 5/5 e 6/6, Tesori, Fatine di Bitterblossom, creature artefatto e qualsiasi altra pedina aggiunta in modalità admin (con PIN facoltativo). Immagini ufficiali delle pedine da Scryfall, sostituibili con una foto.
+
+- **Link:** https://avidoalchimista.github.io/Coniglietti-MTG/pedinelle/
+- **Come app sul telefono:** apri il link e scegli "Installa app" o "Aggiungi a schermata Home". Icona col drago, funziona anche offline.
