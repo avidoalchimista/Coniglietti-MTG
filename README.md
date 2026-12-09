@@ -22,7 +22,7 @@ Le immagini delle carte sono foto delle carte del mazzo. Magic: The Gathering è
 
 ## Pedinelle tesorini
 
-Seconda app, nella cartella `pedinelle/`: contatori per pedine Drago 5/5 e 6/6, Tesori, Fatine di Bitterblossom, creature artefatto e qualsiasi altra pedina aggiunta in modalità admin (con PIN facoltativo). Immagini ufficiali delle pedine da Scryfall, sostituibili con una foto.
+Seconda app, nella cartella `pedinelle/`: contatori per pedine Drago 5/5 e 6/6, Tesori, creature artefatto e qualsiasi altra pedina aggiunta in modalità admin (con PIN facoltativo). Immagini ufficiali delle pedine da Scryfall, sostituibili con una foto.
 
 - **Link:** https://avidoalchimista.github.io/Coniglietti-MTG/pedinelle/
 - **Come app sul telefono:** apri il link e scegli "Installa app" o "Aggiungi a schermata Home". Icona col drago, funziona anche offline.

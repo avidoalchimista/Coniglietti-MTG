@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pedinelle">
-<meta name="claude:search" content="Pedinelle tesorini: contatore di pedine per partite di Magic: The Gathering. Tiene il conto di draghi 5/5 e 6/6, tesori, fatine 1/1 nere di Bitterblossom e creature artefatto, tappate e stappate, con tasti rapidi, moltiplicatori, punti vita e mana fluttuante. Ogni contatore mostra l'immagine ufficiale della pedina, che si può cambiare con altre versioni o con una foto dal telefono. Grafica scura da tana del drago con accenti oro.">
+<meta name="claude:search" content="Pedinelle tesorini: contatore di pedine per partite di Magic: The Gathering. Tiene il conto di draghi 5/5 e 6/6, tesori, fatine 1/1 nere e creature artefatto, tappate e stappate, con tasti rapidi, moltiplicatori, punti vita e mana fluttuante. Ogni contatore mostra l'immagine ufficiale della pedina, che si può cambiare con altre versioni o con una foto dal telefono. Grafica scura da tana del drago con accenti oro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -129,22 +129,12 @@ a{color:inherit}
   </section>
 
   <section class="panel">
-    <div class="card">
-      <img id="faImg" alt="Pedina Fatina">
-      <div>
-        <h3 style="margin-top:0">Bitterblossom e punti vita</h3>
-        <div class="step"><span>Vita:</span><button data-life="-5">−5</button><button data-life="-1">−1</button><span class="num life" id="nLife">20</span><button data-life="1">+1</button><button data-life="5">+5</button></div>
-        <div id="bbBox"><div class="step" style="margin-top:10px"><span>Bitterblossom in campo:</span><button id="bbM" aria-label="Una Bitterblossom in meno">−</button><span class="num" id="nBB">0</span><button id="bbP" aria-label="Una Bitterblossom in più">+</button></div>
-        <div class="row"><button id="upk" class="gold">Mantenimento</button></div>
-        <p class="note" id="upkNote"></p></div>
-      </div>
-    </div>
+    <h3 style="margin:0 0 8px">Punti vita</h3><div class="step"><button data-life="-5">−5</button><button data-life="-1">−1</button><span class="num life" id="nLife">20</span><button data-life="1">+1</button><button data-life="5">+5</button></div>
   </section>
 
-  <section class="panel">
-    <div class="top"><h3 style="margin:0">Moltiplicatore <span class="big" id="nMult">×1</span></h3><button id="multClr">Togli tutti</button></div>
-    <p class="note" style="margin-bottom:6px">Ogni raddoppiatore in gioco moltiplica ×2 le pedine create; due fanno ×4, tre ×8. Vale per il mantenimento di Bitterblossom e per "Crea un Tesoro".</p>
-    <div id="mults"></div>
+  <section class="panel" id="mults">
+    <div class="top"><h3 style="margin:0">Moltiplicatore</h3><div class="step"><button data-mm="GEN" aria-label="Moltiplicatore meno">−</button><span class="num" id="nMult">×1</span><button data-mp="GEN" aria-label="Moltiplicatore più">+</button></div></div>
+    <p class="note">Per raddoppiatori di pedine: ×2 con uno, ×4 con due, e così via. Vale per "Crea un Tesoro" e, se lo spunti, per i tasti rapidi.</p>
     <label class="chk"><input type="checkbox" id="mQuick" style="width:22px;height:22px;flex:none"> <span>Moltiplica anche i tasti rapidi quando aggiungi</span></label>
   </section>
 
@@ -167,14 +157,12 @@ a{color:inherit}
 <section class="band explain" style="background:var(--field2)"><div class="wrap">
   <h2>Le tue pedine in breve</h2>
   <ul>
-    <li><strong>Bitterblossom</strong> è la carta delle fatine: incantesimo tribale Fata da {1}{B}. All'inizio del tuo mantenimento perdi 1 punto vita e crei una pedina Fatina Ladra 1/1 nera con volare. Con più copie il trigger arriva una volta per copia. Il tasto "Mantenimento" fa tutto insieme: toglie la vita e aggiunge le fatine stappate, già moltiplicate.</li>
-    <li><strong>Le pedine create nel mantenimento</strong> non possono attaccare in quel turno (debolezza da evocazione), ma possono bloccare dal turno avversario.</li>
     <li><strong>Tesoro</strong>: artefatto con "{T}, sacrifica questo artefatto: aggiungi un mana di qualsiasi colore". È un'abilità di mana, quindi si usa anche mentre lanci una magia e non soffre di debolezza da evocazione.</li>
     <li><strong>Draghi 5/5 e 6/6</strong>: pedine creatura Drago rosse con volare. Tienile su contatori separati, così sai subito quanta forza hai in aria.</li>
     <li><strong>Creature artefatto</strong>: il contatore generico va bene per Thopter, Servi, Costrutti, Golem. In modalità admin (in fondo alla pagina) aggiungi qualsiasi pedina, la rinomini o la togli dalla schermata iniziale, e puoi proteggerla con un PIN.</li>
     <li><strong>Immagini</strong>: tocca "Cambia immagine" per scegliere fra le pedine ufficiali (4 per tipo) o quelle disegnate, oppure "Carica una foto" per usare la foto della tua pedina vera o un'immagine scaricata. La foto resta salvata su questo telefono.</li>
   </ul>
-  <p class="note">Testo verificato su <a href="https://scryfall.com/search?q=%21bitterblossom">Scryfall: Bitterblossom</a>. Le immagini ufficiali delle pedine vengono da <a href="https://scryfall.com/search?q=t%3Atoken">Scryfall</a>; ci sono anche alcune pedine disegnate apposta. Il conteggio resta salvato su questo telefono.</p>
+  <p class="note">Le immagini ufficiali delle pedine vengono da <a href="https://scryfall.com/search?q=t%3Atoken">Scryfall</a>; ci sono anche alcune pedine disegnate apposta. Il conteggio resta salvato su questo telefono.</p>
 </div></section>
 
 <div class="dlg" id="dlgMana" role="dialog" aria-modal="true" aria-labelledby="dmT"><div>
@@ -212,7 +200,7 @@ a{color:inherit}
 const COLS=[['A','Qualsiasi colore'],['W','Bianco'],['U','Blu'],['B','Nero'],['R','Rosso'],['G','Verde'],['C','Incolore']];
 const STEPS=[1,2,5,10,15,30];
 const KEY='pedine-avido-v1',IKEY='pedine-avido-img-v1';
-const MULTS=[['AP','Anointed Procession','pedine ×2'],['PL','Parallel Lives','pedine ×2'],['DS','Doubling Season','pedine ×2'],['MG','Mondrak, Glory Dominus','pedine ×2'],['PV','Primal Vigor','pedine ×2 (anche agli avversari)'],['GEN','Moltiplicatore generico','×N su tutto, regolalo a mano']];
+const MULTS=[['GEN','Moltiplicatore','×N']];
 
 /* ---- disegni delle pedine (SVG originali) ---- */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -301,12 +289,11 @@ const cur=()=>tok(S.sel)||S.list[0]||(S.list.push({id:'c0',n:'Pedina',d:'artifac
 const CIMG=f=>'tokens/img/'+f+'.jpg';
 const res=v=>{if(!v)return '';if(v.startsWith('up:')){const u=IM.up.find(p=>p.id===v.slice(3));return u?u.src:''}if(v.startsWith('cat:'))return CIMG(v.slice(4));return VSRC[v]||''};
 const imgOf=x=>res(IM.img[x.id])||res(x.d)||VSRC.th;
-const tokF=()=>{const m=S.m;return 2**(m.AP+m.PL+m.DS+m.MG+m.PV)*m.GEN};
+const tokF=()=>Math.max(1,S.m.GEN|0);
 
 $('quick').innerHTML=STEPS.map(n=>`<button data-q="${n}"></button>`).join('');
 $('mana').innerHTML=COLS.map(([c,n])=>`<div class="pip"><button class="${c}" data-add="${c}" aria-label="Aggiungi ${n}">${c==='A'?'★':c}</button><button class="m" data-sub="${c}" aria-label="Togli ${n}">0</button></div>`).join('');
 $('pick').innerHTML=COLS.map(([c,n])=>`<div class="pip"><button class="${c}" data-pick="${c}" aria-label="${n}">${c}</button></div>`).join('');
-$('mults').innerHTML=MULTS.map(([k,n,d])=>`<div class="ml"><div><strong>${n}</strong><small>${d}</small></div><div class="step"><button data-mm="${k}" aria-label="Meno ${n}">−</button><span class="num" id="m_${k}">0</span><button data-mp="${k}" aria-label="Più ${n}">+</button></div></div>`).join('');
 const MV=[1,2,5,10,'all'];
 $('tapRow').innerHTML=MV.map(n=>`<button data-tap="${n}">${n==='all'?'Tutte':n}</button>`).join('');
 $('untapRow').innerHTML=MV.map(n=>`<button data-untap="${n}">${n==='all'?'Tutte':n}</button>`).join('');
@@ -323,14 +310,11 @@ function render(){
   $('mAdd').classList.toggle('on',sign>0);$('mSub').classList.toggle('on',sign<0);$('quick').classList.toggle('minus',sign<0);
   for(const b of $('quick').children)b.textContent=(sign>0?'+':'−')+b.dataset.q;
   for(const b of document.querySelectorAll('[data-tap]'))b.disabled=!c.u;for(const b of document.querySelectorAll('[data-untap]'))b.disabled=!c.t;
-  const tr=tok('tr'),fa=tok('fa');$('trBox').hidden=!tr;$('bbBox').hidden=!fa;$('faImg').hidden=!fa;
-  if(fa)$('faImg').src=imgOf(fa);
+  const tr=tok('tr');$('trBox').hidden=!tr;
   if(tr){$('trImg').src=imgOf(tr);$('trN').textContent=tr.u+tr.t;$('trSac').disabled=!tr.u;$('trUsed').textContent=S.used}
   $('trAdd').textContent=`Crea un Tesoro (+${tokF()})`;
-  $('nLife').textContent=S.life;$('nBB').textContent=S.bb;$('upk').disabled=!S.bb;
-  $('upkNote').textContent=S.bb?`Con ${S.bb} Bitterblossom: −${S.bb} vita e +${S.bb*tokF()} fatine stappate${tokF()>1?` (×${tokF()})`:''}.`:'Segna quante Bitterblossom hai in campo, poi premi Mantenimento a ogni tuo turno.';
-  for(const[k]of MULTS)$('m_'+k).textContent=k==='GEN'?'×'+S.m.GEN:S.m[k];
-  $('nMult').textContent='×'+tokF();$('mQuick').checked=S.mq;
+  $('nLife').textContent=S.life;
+    $('nMult').textContent='×'+tokF();$('mQuick').checked=S.mq;
   let m=0;for(const[k]of COLS){m+=S.mana[k];document.querySelector(`[data-sub="${k}"]`).textContent=S.mana[k]}
   $('nMana').textContent=m;$('undo').disabled=!hist.length;
   save();
@@ -355,13 +339,10 @@ $('pickNo').onclick=()=>$('dlgMana').classList.remove('open');
 $('trAdd').onclick=()=>{if(!tok('tr'))return;const g=tokF();change(()=>{tok('tr').u+=g},`+${g} Tesor${g>1?'i':'o'}`)};
 
 document.querySelectorAll('[data-life]').forEach(b=>b.onclick=()=>change(()=>{S.life+=+b.dataset.life}));
-$('bbP').onclick=()=>change(()=>{S.bb++});$('bbM').onclick=()=>{if(S.bb>0)change(()=>{S.bb--})};
-$('upk').onclick=()=>{const n=S.bb,g=n*tokF();if(!n||!tok('fa'))return;change(()=>{S.life-=n;tok('fa').u+=g},`−${n} vita, +${g} fatine`)};
 
 $('mults').onclick=e=>{const p=e.target.closest('[data-mp]'),m=e.target.closest('[data-mm]');
   if(p)change(()=>{S.m[p.dataset.mp]++});
   if(m){const k=m.dataset.mm,min=k==='GEN'?1:0;if(S.m[k]>min)change(()=>{S.m[k]--})}};
-$('multClr').onclick=()=>change(()=>{S.m=blankM()},'Moltiplicatori tolti');
 $('mQuick').onchange=e=>change(()=>{S.mq=e.target.checked});
 $('mana').onclick=e=>{const a=e.target.closest('[data-add]'),s=e.target.closest('[data-sub]');
   if(a)change(()=>{S.mana[a.dataset.add]++});
