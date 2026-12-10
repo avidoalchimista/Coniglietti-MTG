@@ -72,6 +72,17 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .chk{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:10px}
 .step{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.step button{min-width:48px}.step .num{font-size:34px;min-width:2ch;text-align:center}
 .life{font-size:clamp(48px,12vw,72px)!important}
+.lifebar{background:light-dark(#8a2418,#2c0f0b);color:#fff;padding:14px max(4vw,14px) 18px}
+.lstep{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px}.lstep button{min-width:56px;background:rgba(255,255,255,.16);color:#fff}.lstep .num{min-width:3ch;text-align:center}
+.cm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.cm input{min-height:44px;background:rgba(0,0,0,.18);color:#fff;border-color:rgba(255,255,255,.25)}
+.cm .step button{min-width:44px;min-height:44px;background:rgba(255,255,255,.16);color:#fff}.cm .num{font-size:30px;min-width:2ch;text-align:center}
+.cm.dead .num{color:var(--hay)}.cm small{grid-column:1/-1;color:var(--hay);font-weight:700}
+.lifebar.mini{padding:8px max(4vw,14px)}.lifebar.mini .lstep{justify-content:space-between}
+@media(orientation:landscape) and (min-width:560px),(min-width:900px){.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}.play .seg{margin-top:0}}
+@media(orientation:landscape) and (max-height:600px){header{padding:8px max(4vw,14px)}header p{display:none}h1{font-size:24px}.art{height:70px}.art img{height:60px}.ctr{padding:8px}.ctr .num{font-size:48px}.quick button{min-height:46px}.mv button{min-height:42px}.lbl{margin:8px 0 4px}.toks{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}.quick{grid-template-columns:repeat(6,minmax(0,1fr))!important}.mana{grid-template-columns:repeat(7,minmax(0,1fr))!important}.lstep .num.life{font-size:48px!important}}
+body.land .play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.lnote{font-size:14px;color:#f3d6cf;margin:8px 0 0}
 .ml{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.ml:last-child{border:0}.ml small{display:block;color:var(--soft);font-size:13px}.ml .num{font-size:26px}
 .mana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.A{background:var(--hay);color:#2a2205}
 .pip{display:grid;gap:4px;justify-items:center}
@@ -98,8 +109,17 @@ a{color:inherit}
 <body>
 <header><div class="wrap top">
   <div><h1><img src="drago-192.png" alt="" width="40" height="40" style="vertical-align:-8px;border-radius:9px;margin-right:8px">Pedinelle tesorini</h1><p>Contatore di pedine per Magic</p></div>
-  <div class="row" style="margin:0"><button class="ghost" id="undo">↶ Annulla</button><button class="ghost" id="reset">Azzera</button></div>
+  <div class="row" style="margin:0"><button class="ghost" id="lifeBtn" aria-expanded="false">❤ <span id="lifeTop">20</span></button><button class="ghost" id="rotBtn" aria-label="Gira schermo">⟳ Gira</button><button class="ghost" id="undo">↶ Annulla</button><button class="ghost" id="reset">Azzera</button></div>
 </div></header>
+<section class="lifebar mini" id="lifeMini" hidden><div class="wrap lstep" style="margin:0"><span style="font-weight:700">❤ Vita</span><button data-life="-1">−1</button><span class="num" id="nLife2" style="font-size:40px">20</span><button data-life="1">+1</button><button class="ghost" id="lifeMax" style="min-width:0">Apri ▼</button></div></section>
+<section class="lifebar" id="lifeBox" hidden><div class="wrap">
+  <div class="top"><h3 style="margin:0;color:#fff">Punti vita</h3><div class="row" style="margin:0"><button class="ghost" data-start="20">Riparti da 20</button><button class="ghost" data-start="40">Da 40</button><button class="ghost" id="lifeMin">Riduci ▲</button><button class="ghost" id="lifeClose">Chiudi ✕</button></div></div>
+  <div class="lstep"><button data-life="-5">−5</button><button data-life="-1">−1</button><span class="num life" id="nLife">20</span><button data-life="1">+1</button><button data-life="5">+5</button></div>
+  <h3 style="color:#fff;margin:14px 0 6px">Danni da comandante</h3>
+  <div id="cmds"></div>
+  <div class="row"><button class="ghost" id="cmdAdd" style="flex:none">+ Comandante avversario</button></div>
+  <p class="lnote">Ogni danno da comandante toglie anche un punto vita. Con 21 danni dallo stesso comandante si perde.</p>
+</div></section>
 
 <main class="band"><div class="wrap">
   <div class="toks" id="toks"></div>
@@ -108,12 +128,14 @@ a{color:inherit}
     <h2 id="selName" style="margin:0">Drago 5/5</h2>
     <div class="row"><button id="pickImg">🖼 Cambia immagine</button><button id="ren" hidden>Rinomina</button><button id="del" hidden>Togli questo tipo</button></div>
   </div>
+  <div class="play"><div class="pl">
   <div class="counters">
     <button class="ctr sel" id="cU" aria-label="Seleziona stappate"><div class="art"><img id="imU" alt=""></div><div class="num" id="nU">0</div><div class="lab">Stappate</div></button>
     <button class="ctr" id="cT" aria-label="Seleziona tappate"><div class="art"><img id="imT" alt="" class="tap"></div><div class="num" id="nT">0</div><div class="lab">Tappate</div></button>
   </div>
   <p class="tot">Totale: <strong id="nTot">0</strong> · tutte le pedine in campo: <strong id="nAll">0</strong></p>
 
+  </div><div class="pr">
   <div class="seg"><button id="mAdd" class="on">＋ Aggiungi</button><button id="mSub">− Togli</button></div>
   <div class="quick" id="quick"></div>
   <p class="lbl">Tappa (stappate → tappate)</p>
@@ -121,6 +143,7 @@ a{color:inherit}
   <p class="lbl">Stappa (tappate → stappate)</p>
   <div class="mv" id="untapRow"></div>
   <div class="row"><button id="untapAll" class="gold">Nuovo turno: stappa tutte le pedine</button></div>
+  </div></div>
 
   <section class="panel" id="trBox">
     <div class="card">
@@ -132,10 +155,6 @@ a{color:inherit}
         <div class="stat note">Tesori sacrificati in questa partita: <strong id="trUsed">0</strong></div>
       </div>
     </div>
-  </section>
-
-  <section class="panel">
-    <h3 style="margin:0 0 8px">Punti vita</h3><div class="step"><button data-life="-5">−5</button><button data-life="-1">−1</button><span class="num life" id="nLife">20</span><button data-life="1">+1</button><button data-life="5">+5</button></div>
   </section>
 
   <section class="panel" id="mults">
@@ -276,7 +295,7 @@ const VSRC=Object.fromEntries(VARS.map(v=>[v.id,v.src]));
 
 const BASE=[['d5','Drago 5/5','dragon55_1'],['d6','Drago 6/6','dragon66_1'],['tr','Tesoro','treasure_4'],['fa','Fatina 1/1','faerie_1'],['ar','Creatura artefatto','artifact_1']];
 const blankM=()=>({AP:0,PL:0,DS:0,MG:0,PV:0,GEN:1});
-const blank=()=>({sel:'tr',list:[{id:'tr',n:'Tesoro',d:'treasure_4',u:0,t:0}],life:20,bb:0,used:0,mq:false,m:blankM(),mana:{A:0,W:0,U:0,B:0,R:0,G:0,C:0}});
+const blank=()=>({sel:'tr',list:[{id:'tr',n:'Tesoro',d:'treasure_4',u:0,t:0}],life:20,cmd:[],bb:0,used:0,mq:false,m:blankM(),mana:{A:0,W:0,U:0,B:0,R:0,G:0,C:0}});
 let S=blank(),target='u',sign=1,hist=[],IM={img:{},up:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.list))S=Object.assign(blank(),s,{mana:Object.assign(blank().mana,s.mana||{}),m:Object.assign(blankM(),s.m||{})})}catch(e){}
 try{const i=JSON.parse(localStorage.getItem(IKEY));if(i&&i.img)IM={img:i.img,up:Array.isArray(i.up)?i.up:[]}}catch(e){}
@@ -319,7 +338,8 @@ function render(){
   const tr=tok('tr');$('trBox').hidden=!tr;
   if(tr){$('trImg').src=imgOf(tr);$('trN').textContent=tr.u+tr.t;$('trSac').disabled=!tr.u;$('trUsed').textContent=S.used}
   $('trAdd').textContent=`Crea un Tesoro (+${tokF()})`;
-  $('nLife').textContent=S.life;
+  $('nLife').textContent=S.life;$('lifeTop').textContent=S.life;$('nLife2').textContent=S.life;
+  $('cmds').innerHTML=S.cmd.map(c=>`<div class="cm${c.d>=21?' dead':''}"><input type="text" value="${esc(c.n)}" data-cn="${esc(c.id)}" maxlength="30" aria-label="Nome del comandante"><div class="step"><button data-cm="${esc(c.id)}" aria-label="Un danno in meno">−</button><span class="num">${c.d}</span><button data-cp="${esc(c.id)}" aria-label="Un danno in più">+</button><button data-cx="${esc(c.id)}" aria-label="Togli comandante">✕</button></div>${c.d>=21?'<small>21 danni: questo comandante ti ha sconfitto</small>':''}</div>`).join('')||'<p class="lnote" style="margin:0">Nessun comandante avversario: aggiungili qui sotto.</p>';
     $('nMult').textContent='×'+tokF();$('mQuick').checked=S.mq;
   let m=0;for(const[k]of COLS){m+=S.mana[k];document.querySelector(`[data-sub="${k}"]`).textContent=S.mana[k]}
   $('nMana').textContent=m;$('undo').disabled=!hist.length;
@@ -345,6 +365,19 @@ $('pickNo').onclick=()=>$('dlgMana').classList.remove('open');
 $('trAdd').onclick=()=>{if(!tok('tr'))return;const g=tokF();change(()=>{tok('tr').u+=g},`+${g} Tesor${g>1?'i':'o'}`)};
 
 document.querySelectorAll('[data-life]').forEach(b=>b.onclick=()=>change(()=>{S.life+=+b.dataset.life}));
+const UIK='pedine-avido-ui-v1';let lifeOpen=0;try{lifeOpen=+JSON.parse(localStorage.getItem(UIK)).life||0}catch(e){}
+const setLife=o=>{lifeOpen=o;$('lifeBox').hidden=o!==2;$('lifeMini').hidden=o!==1;$('lifeBtn').setAttribute('aria-expanded',o>0);try{localStorage.setItem(UIK,JSON.stringify({life:o}))}catch(e){}};
+$('lifeBtn').onclick=()=>setLife(lifeOpen?0:2);$('lifeClose').onclick=()=>setLife(0);$('lifeMin').onclick=()=>setLife(1);$('lifeMax').onclick=()=>setLife(2);setLife(lifeOpen);
+$('rotBtn').onclick=async()=>{const o=screen.orientation,land=o&&o.type.startsWith('landscape');
+  try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();await o.lock(land?'portrait':'landscape')}
+  catch(e){document.body.classList.toggle('land');toast(document.body.classList.contains('land')?'Vista orizzontale: gira il telefono':'Vista verticale')}};
+document.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>change(()=>{S.life=+b.dataset.start;for(const c of S.cmd)c.d=0},'Vita a '+b.dataset.start));
+$('cmdAdd').onclick=()=>change(()=>{S.cmd.push({id:'k'+Date.now().toString(36),n:'Comandante '+(S.cmd.length+1),d:0})});
+$('cmds').onclick=e=>{const p=e.target.closest('[data-cp]'),m=e.target.closest('[data-cm]'),x=e.target.closest('[data-cx]');const f=id=>S.cmd.find(c=>c.id===id);
+  if(p)change(()=>{f(p.dataset.cp).d++;S.life--});
+  if(m){const c=f(m.dataset.cm);if(c.d>0)change(()=>{c.d--;S.life++})}
+  if(x)change(()=>{S.cmd=S.cmd.filter(c=>c.id!==x.dataset.cx)},'Comandante tolto')};
+$('cmds').onchange=e=>{const i=e.target.closest('[data-cn]');if(!i)return;const c=S.cmd.find(k=>k.id===i.dataset.cn);if(c){c.n=i.value.trim()||c.n;save()}};
 
 $('mults').onclick=e=>{const p=e.target.closest('[data-mp]'),m=e.target.closest('[data-mm]');
   if(p)change(()=>{S.m[p.dataset.mp]++});
